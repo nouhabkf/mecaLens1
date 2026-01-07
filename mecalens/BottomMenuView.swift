@@ -9,13 +9,13 @@ struct BottomMenuView: View {
     @Binding var selectedTab: DashboardView.TabItem
     @Binding var showChatbot: Bool
     @EnvironmentObject var theme: ThemeManager
+    @EnvironmentObject var languageManager: LanguageManager
     
     var body: some View {
         HStack(spacing: 12) {
-            tabButton(icon: "house.fill", label: "Accueil", tab: .home)
-            tabButton(icon: "books.vertical.fill", label: "Bibliothèque", tab: .biblio)
-            voiceButton
-            tabButton(icon: "gearshape.fill", label: "Réglages", tab: .settings)
+            tabButton(icon: "house.fill", label: languageManager.localized("home"), tab: .home)
+            tabButton(icon: "books.vertical.fill", label: languageManager.localized("bibliotheque_tab"), tab: .biblio)
+            tabButton(icon: "gearshape.fill", label: languageManager.localized("reglages"), tab: .settings)
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 8)
@@ -42,24 +42,6 @@ struct BottomMenuView: View {
         .buttonStyle(.plain)
     }
     
-    private var voiceButton: some View {
-        Button {
-            showChatbot = true
-        } label: {
-            VStack(spacing: 4) {
-                Image(systemName: "waveform.circle.fill")
-                    .font(.system(size: 30, weight: .bold))
-                    .foregroundStyle(LinearGradient(colors: [theme.primaryColor, theme.accentColor], startPoint: .top, endPoint: .bottom))
-                Text("Assistant vocal")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundColor(theme.textPrimary)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 4)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Assistant vocal")
-    }
 }
 
 

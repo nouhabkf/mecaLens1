@@ -412,7 +412,7 @@ struct AboutView: View {
                     
                     // App Info
                     VStack(spacing: 15) {
-                        Text("MecaLens")
+                        Text("MECAVISION")
                             .font(.system(size: 32, weight: .bold))
                             .foregroundColor(theme.textPrimary)
                         

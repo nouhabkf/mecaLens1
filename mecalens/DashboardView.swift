@@ -9,7 +9,8 @@ import SwiftUI
 
 struct DashboardView: View {
     @EnvironmentObject var theme: ThemeManager
-    @EnvironmentObject var notifStore: NotificationsStore        // <-- added
+    @EnvironmentObject var notifStore: NotificationsStore
+    @EnvironmentObject var languageManager: LanguageManager
     @StateObject private var searchService = GlobalSearchService()
     @State private var searchText = ""
     @State private var showMenu = false
@@ -24,7 +25,7 @@ struct DashboardView: View {
     @State private var showAbout = false
     @State private var showAllParts = false
     @State private var showAllQuizzes = false
-    @State private var showNotifications = false                            // <-- added
+    @State private var showNotifications = false
     @State private var showNotificationPopover = false
     @State private var showSearchResults = false
     @State private var selectedQuiz: Quiz?
@@ -32,6 +33,11 @@ struct DashboardView: View {
     @State private var showFilteredParts = false
     @State private var selectedPartName: String = ""
     @State private var selectedPartCategory: String? = nil
+    @State private var showMaintenance = false
+    @State private var showFaultSimulator = false
+    @State private var showCommunity = false
+    @State private var showMechanicalSystem = false
+    @State private var showMaps = false
     
     enum TabItem {
         case home, biblio, settings
@@ -144,6 +150,38 @@ struct DashboardView: View {
         // Filtered Parts View
         .sheet(isPresented: $showFilteredParts) {
             FilteredPartsView(partName: selectedPartName, partCategory: selectedPartCategory, selectedTab: $selectedTab)
+                .environmentObject(theme)
+        }
+        // Maps View
+        .fullScreenCover(isPresented: $showMaps) {
+            MapsMainView()
+                .environmentObject(theme)
+        }
+        // Maintenance View
+        .fullScreenCover(isPresented: $showMaintenance) {
+            NavigationStack {
+                MaintenanceHomeView()
+                    .environmentObject(theme)
+                    .environmentObject(languageManager)
+            }
+        }
+        // Fault Simulator View
+        .fullScreenCover(isPresented: $showFaultSimulator) {
+            NavigationStack {
+                FaultSimulatorView()
+                    .environmentObject(theme)
+            }
+        }
+        // Community View
+        .fullScreenCover(isPresented: $showCommunity) {
+            NavigationStack {
+                CommunityMainView()
+                    .environmentObject(theme)
+            }
+        }
+        // Mechanical System View
+        .fullScreenCover(isPresented: $showMechanicalSystem) {
+            MechanicalSystemView()
                 .environmentObject(theme)
         }
     }
@@ -288,26 +326,173 @@ struct DashboardView: View {
                             .environmentObject(notifStore)
                             .padding(.top, 12)
                         
-                        // Bouton Scanner
-                        Button {
-                            self.showScanner = true
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "camera.fill")
-                                    .font(.system(size: 20, weight: .semibold))
-                                    .foregroundColor(.white)
+                        // Boutons d'action rapide
+                        VStack(spacing: 10) {
+                            // Première ligne - 2 boutons
+                            HStack(spacing: 10) {
+                                // Bouton Scanner
+                                Button {
+                                    self.showScanner = true
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "camera.fill")
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        
+                                        Text("Scanner")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(theme.accentGradient)
+                                    .cornerRadius(15)
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                }
+                                .buttonStyle(ScaleButtonStyle())
                                 
-                                Text("Scanner")
-                                    .font(.system(size: 18, weight: .semibold))
-                                    .foregroundColor(.white)
+                                // Bouton Maps
+                                Button {
+                                    self.showMaps = true
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "map.fill")
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        
+                                        Text("Maps")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(
+                                        LinearGradient(
+                                            colors: [Color.blue.opacity(0.8), Color.cyan.opacity(0.9)],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                                    .cornerRadius(15)
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                }
+                                .buttonStyle(ScaleButtonStyle())
                             }
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(theme.accentGradient)
-                            .cornerRadius(15)
-                            .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                            
+                            // Deuxième ligne - 2 boutons
+                            HStack(spacing: 10) {
+                                // Carnet d'entretien
+                                Button {
+                                    self.showMaintenance = true
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "wrench.and.screwdriver.fill")
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        
+                                        Text("Carnet d'entretien")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(
+                                        LinearGradient(
+                                            colors: [theme.primaryColor, theme.accentColor],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                                    .cornerRadius(15)
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                }
+                                .buttonStyle(ScaleButtonStyle())
+                                
+                                // Simulateur de pannes
+                                Button {
+                                    self.showFaultSimulator = true
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "exclamationmark.triangle.fill")
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        
+                                        Text("Simulateur pannes")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(
+                                        LinearGradient(
+                                            colors: [theme.primaryColor, theme.primaryDark],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                                    .cornerRadius(15)
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                }
+                                .buttonStyle(ScaleButtonStyle())
+                            }
+                            
+                            // Troisième ligne - 2 boutons
+                            HStack(spacing: 10) {
+                                // Communauté
+                                Button {
+                                    self.showCommunity = true
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "person.3.fill")
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        
+                                        Text("Communauté")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(
+                                        LinearGradient(
+                                            colors: [Color.purple.opacity(0.8), Color.pink.opacity(0.9)],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                                    .cornerRadius(15)
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                }
+                                .buttonStyle(ScaleButtonStyle())
+                                
+                                // Système Mécanique
+                                Button {
+                                    self.showMechanicalSystem = true
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Image(systemName: "gearshape.2.fill")
+                                            .font(.system(size: 18, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        
+                                        Text("Système Mécanique")
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 50)
+                                    .background(
+                                        LinearGradient(
+                                            colors: [Color.indigo.opacity(0.8), Color.blue.opacity(0.9)],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                                    .cornerRadius(15)
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                }
+                                .buttonStyle(ScaleButtonStyle())
+                            }
                         }
-                        .buttonStyle(ScaleButtonStyle())
                         .padding(.horizontal, 20)
                         
                         // Pièces récemment étudiées
@@ -494,13 +679,77 @@ struct DashboardView: View {
                     showAbout: $showAbout
                 )
                     .environmentObject(theme)
-                    .environmentObject(notifStore) // pass store to menu if it needs it
+                    .environmentObject(notifStore)
                     .transition(.move(edge: .leading))
             }
             
-            // Menu du bas avec bouton chatbot intégré
-            VStack {
+            // Bouton flottant du chatbot et menu du bas
+            VStack(spacing: 0) {
                 Spacer()
+                
+                // Bouton chatbot flottant - positionné à droite
+                HStack {
+                    Spacer()
+                    Button {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                            showChatbot = true
+                        }
+                    } label: {
+                        ZStack {
+                            // Cercle externe avec effet de brillance
+                            Circle()
+                                .fill(
+                                    LinearGradient(
+                                        colors: [
+                                            theme.primaryColor.opacity(0.2),
+                                            theme.accentColor.opacity(0.15)
+                                        ],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                                .frame(width: 70, height: 70)
+                                .blur(radius: 4)
+                            
+                            // Cercle principal avec gradient amélioré
+                            Circle()
+                                .fill(theme.accentGradient)
+                                .frame(width: 64, height: 64)
+                                .overlay(
+                                    Circle()
+                                        .stroke(
+                                            LinearGradient(
+                                                colors: [
+                                                    Color.white.opacity(0.3),
+                                                    Color.clear
+                                                ],
+                                                startPoint: .topLeading,
+                                                endPoint: .bottomTrailing
+                                            ),
+                                            lineWidth: 2
+                                        )
+                                )
+                                .shadow(color: theme.primaryColor.opacity(0.5), radius: 15, x: 0, y: 8)
+                                .shadow(color: theme.shadowColor.opacity(0.3), radius: 8, x: 0, y: 4)
+                            
+                            // Icône du chatbot
+                            Image(systemName: "message.circle.fill")
+                                .font(.system(size: 30, weight: .semibold))
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [Color.white, Color.white.opacity(0.9)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                        }
+                    }
+                    .buttonStyle(ScaleButtonStyle())
+                    .padding(.trailing, 20) // Espacement depuis le bord droit
+                }
+                .padding(.bottom, 12) // Espacement entre le bouton et la barre de navigation
+                
+                // Menu du bas
                 BottomMenuView(selectedTab: $selectedTab, showChatbot: $showChatbot)
                     .environmentObject(theme)
                     .background(
@@ -574,6 +823,3 @@ extension DashboardView {
         notifStore.markRead(note.id)
     }
 }
-
-// the rest of the file unchanged...
-// (RecommendedPartCard, QuizCard, BottomMenuView, SideMenuView, ChatbotView, ChatBubble, Models, Sample Data, Styles, RoundedCorner extensions remain the same as in your file)

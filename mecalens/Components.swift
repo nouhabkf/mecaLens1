@@ -102,8 +102,6 @@ struct SideMenuView: View {
     
     var body: some View {
         HStack(spacing: 0) {
-            Spacer()
-            
             VStack(alignment: .leading, spacing: 0) {
                 // Header
                 HStack {
@@ -206,7 +204,9 @@ struct SideMenuView: View {
             }
             .frame(width: 280)
             .background(theme.surfaceColor)
-            .shadow(color: theme.shadowColor, radius: 20, x: -5, y: 0)
+            .shadow(color: theme.shadowColor, radius: 20, x: 5, y: 0)
+            
+            Spacer()
         }
     }
 }

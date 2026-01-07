@@ -287,17 +287,20 @@ struct ScannerView: View {
         
         isScanning = true
         
-        // Utiliser Google Lens API pour analyser l'image
-        GoogleLensService.shared.analyzeImage(image) { result in
+        // Utiliser YOLO (modèle CoreML) pour analyser l'image
+        print("🔍 YOLO: Démarrage de l'analyse avec le modèle YOLO")
+        YOLOService.shared.analyzeImage(image) { result in
             DispatchQueue.main.async {
                 isScanning = false
                 
                 switch result {
                 case .success(let scanResult):
+                    print("✅ YOLO: Analyse réussie - \(scanResult.detectedItems.count) éléments détectés")
                     self.scanResults = scanResult
                     self.showResults = true
                 case .failure(let error):
-                    self.errorMessage = error.localizedDescription
+                    print("❌ YOLO: Erreur lors de l'analyse - \(error.localizedDescription)")
+                    self.errorMessage = "Erreur lors de l'analyse YOLO: \(error.localizedDescription)"
                     self.showError = true
                 }
             }
@@ -501,189 +504,7 @@ class PhotoCaptureDelegate: NSObject, AVCapturePhotoCaptureDelegate {
     }
 }
 
-// MARK: - Google Lens Service
-class GoogleLensService {
-    static let shared = GoogleLensService()
-    
-    // Remplacez par votre clé API Google Lens
-    private let apiKey = "YOUR_GOOGLE_LENS_API_KEY"
-    private let baseURL = "https://vision.googleapis.com/v1/images:annotate"
-    
-    private init() {}
-    
-    func analyzeImage(_ image: UIImage, completion: @escaping (Result<ScanResult, Error>) -> Void) {
-        // Convertir l'image en base64
-        guard let imageData = image.jpegData(compressionQuality: 0.8) else {
-            completion(.failure(NSError(domain: "ScannerError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Impossible de convertir l'image"])))
-            return
-        }
-        
-        let base64Image = imageData.base64EncodedString()
-        
-        // Préparer la requête
-        let requestBody: [String: Any] = [
-            "requests": [
-                [
-                    "image": [
-                        "content": base64Image
-                    ],
-                    "features": [
-                        [
-                            "type": "LABEL_DETECTION",
-                            "maxResults": 10
-                        ],
-                        [
-                            "type": "TEXT_DETECTION",
-                            "maxResults": 10
-                        ],
-                        [
-                            "type": "OBJECT_LOCALIZATION",
-                            "maxResults": 10
-                        ]
-                    ]
-                ]
-            ]
-        ]
-        
-        // Créer l'URL avec la clé API
-        guard let url = URL(string: "\(baseURL)?key=\(apiKey)") else {
-            completion(.failure(NSError(domain: "ScannerError", code: -1, userInfo: [NSLocalizedDescriptionKey: "URL invalide"])))
-            return
-        }
-        
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: requestBody)
-        
-        // Envoyer la requête
-        URLSession.shared.dataTask(with: request) { data, response, error in
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-            
-            guard let data = data else {
-                completion(.failure(NSError(domain: "ScannerError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Aucune donnée reçue"])))
-                return
-            }
-            
-            // Parser la réponse
-            do {
-                let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
-                let responses = json?["responses"] as? [[String: Any]]
-                let firstResponse = responses?.first
-                
-                // Extraire les labels
-                let labels = firstResponse?["labelAnnotations"] as? [[String: Any]] ?? []
-                let texts = firstResponse?["textAnnotations"] as? [[String: Any]] ?? []
-                let objects = firstResponse?["localizedObjectAnnotations"] as? [[String: Any]] ?? []
-                
-                var detectedItems: [DetectedItem] = []
-                
-                // Traiter les labels
-                for label in labels {
-                    if let description = label["description"] as? String,
-                       let score = label["score"] as? Double {
-                        detectedItems.append(DetectedItem(
-                            name: description,
-                            confidence: score,
-                            type: .label
-                        ))
-                    }
-                }
-                
-                // Traiter les objets
-                for object in objects {
-                    if let name = object["name"] as? String,
-                       let score = object["score"] as? Double {
-                        detectedItems.append(DetectedItem(
-                            name: name,
-                            confidence: score,
-                            type: .object
-                        ))
-                    }
-                }
-                
-                // Traiter les textes
-                if let firstText = texts.first,
-                   let description = firstText["description"] as? String {
-                    detectedItems.append(DetectedItem(
-                        name: description,
-                        confidence: 1.0,
-                        type: .text
-                    ))
-                }
-                
-                let result = ScanResult(
-                    detectedItems: detectedItems,
-                    image: image
-                )
-                
-                completion(.success(result))
-                
-            } catch {
-                // Si l'API n'est pas disponible, utiliser la reconnaissance locale
-                self.fallbackLocalRecognition(image: image, completion: completion)
-            }
-        }.resume()
-    }
-    
-    // Fallback: Reconnaissance locale avec Vision Framework
-    private func fallbackLocalRecognition(image: UIImage, completion: @escaping (Result<ScanResult, Error>) -> Void) {
-        guard let cgImage = image.cgImage else {
-            completion(.failure(NSError(domain: "ScannerError", code: -1, userInfo: [NSLocalizedDescriptionKey: "Image invalide"])))
-            return
-        }
-        
-        var detectedItems: [DetectedItem] = []
-        
-        // Détection de texte
-        let textRequest = VNRecognizeTextRequest { request, error in
-            guard let observations = request.results as? [VNRecognizedTextObservation] else { return }
-            
-            for observation in observations {
-                guard let topCandidate = observation.topCandidates(1).first else { continue }
-                detectedItems.append(DetectedItem(
-                    name: topCandidate.string,
-                    confidence: Double(topCandidate.confidence),
-                    type: .text
-                ))
-            }
-        }
-        
-        // Détection d'objets (utiliser VNClassifyImageRequest)
-        let objectRequest = VNClassifyImageRequest { request, error in
-            guard let observations = request.results as? [VNClassificationObservation] else { return }
-            
-            for observation in observations {
-                detectedItems.append(DetectedItem(
-                    name: observation.identifier,
-                    confidence: Double(observation.confidence),
-                    type: .object
-                ))
-            }
-        }
-        
-        let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-        
-        do {
-            try handler.perform([textRequest])
-            
-            // Créer le résultat
-            let result = ScanResult(
-                detectedItems: detectedItems.isEmpty ? [
-                    DetectedItem(name: "Pièce mécanique détectée", confidence: 0.8, type: .object)
-                ] : detectedItems,
-                image: image
-            )
-            
-            completion(.success(result))
-        } catch {
-            completion(.failure(error))
-        }
-    }
-}
+// Le service YOLO est maintenant dans YOLOService.swift
 
 // MARK: - Models
 struct ScanResult {

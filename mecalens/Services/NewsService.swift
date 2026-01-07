@@ -101,9 +101,31 @@ extension NewsService: XMLParserDelegate {
             currentSource = nil
         }
         
-        if elementName.lowercased().contains("media:content"),
+        // Extraire les images depuis media:content ou enclosure
+        if elementName.lowercased() == "media:content" || elementName.lowercased() == "enclosure",
+           let url = attributeDict["url"] {
+            // Vérifier que c'est bien une image
+            let lowercasedURL = url.lowercased()
+            if lowercasedURL.contains(".jpg") || 
+               lowercasedURL.contains(".jpeg") || 
+               lowercasedURL.contains(".png") || 
+               lowercasedURL.contains(".webp") ||
+               lowercasedURL.contains(".gif") ||
+               lowercasedURL.contains("googleusercontent") ||
+               attributeDict["type"]?.lowercased().contains("image") == true {
+                currentImageURL = url
+            }
+        }
+        
+        // Extraire aussi depuis les attributs media:thumbnail
+        if elementName.lowercased() == "media:thumbnail",
            let url = attributeDict["url"] {
             currentImageURL = url
+        }
+        
+        // Extraire depuis content:encoded si présent
+        if elementName.lowercased() == "content:encoded" {
+            // Le contenu sera dans foundCharacters
         }
         
         if elementName.lowercased().contains("source") {
@@ -126,6 +148,9 @@ extension NewsService: XMLParserDelegate {
             currentDate += trimmed
         case let name where name.lowercased().contains("source"):
             currentSource? += trimmed
+        case "content:encoded":
+            // Ajouter aussi au description pour extraction d'images
+            currentDescription += trimmed + " "
         default:
             break
         }
@@ -136,12 +161,44 @@ extension NewsService: XMLParserDelegate {
             guard !currentTitle.isEmpty, !currentLink.isEmpty else { return }
             
             let cleanDescription = sanitize(description: currentDescription)
-            let imageURL = currentImageURL ?? extractFirstImageURL(from: currentDescription)
+            
+            // Essayer plusieurs méthodes pour extraire l'image
+            var imageURL = currentImageURL
+            
+            // Si pas d'image depuis media:content, essayer depuis la description HTML
+            if imageURL == nil || imageURL?.isEmpty == true {
+                imageURL = extractFirstImageURL(from: currentDescription)
+            }
+            
+            // Si toujours pas d'image, essayer depuis le lien de l'article
+            if imageURL == nil || imageURL?.isEmpty == true {
+                imageURL = extractImageFromLink(currentLink)
+            }
+            
+            // Dernier recours : essayer de construire une URL d'image Google News
+            if imageURL == nil || imageURL?.isEmpty == true {
+                // Google News utilise parfois des URLs d'images dans un format spécifique
+                // On peut essayer d'extraire depuis le lien de l'article
+                if currentLink.contains("news.google.com") {
+                    // Essayer de trouver une image dans le lien lui-même
+                    if let imageInLink = extractImageFromGoogleNewsLink(currentLink) {
+                        imageURL = imageInLink
+                    }
+                }
+            }
+            
+            // Debug: afficher si on a trouvé une image
+            if let img = imageURL {
+                print("NewsService: Image trouvée pour '\(currentTitle.prefix(50))': \(img)")
+            } else {
+                print("NewsService: Aucune image trouvée pour '\(currentTitle.prefix(50))'")
+            }
+            
             let article = NewsArticle(
                 title: currentTitle.trimmingCharacters(in: .whitespacesAndNewlines),
                 description: cleanDescription,
                 url: currentLink.trimmingCharacters(in: .whitespacesAndNewlines),
-                urlToImage: imageURL,
+                urlToImage: imageURL?.trimmingCharacters(in: .whitespacesAndNewlines),
                 sourceName: currentSource?.trimmingCharacters(in: .whitespacesAndNewlines),
                 publishedAt: parseDate(currentDate)
             )
@@ -151,6 +208,31 @@ extension NewsService: XMLParserDelegate {
                 parser.abortParsing()
             }
         }
+    }
+    
+    private func extractImageFromLink(_ link: String) -> String? {
+        // Pour Google News, on peut parfois extraire l'image depuis l'URL
+        // Format typique: https://news.google.com/rss/articles/...
+        // On peut essayer de construire une URL d'image alternative
+        return nil // Laisser vide pour l'instant, peut être amélioré avec une API
+    }
+    
+    private func extractImageFromGoogleNewsLink(_ link: String) -> String? {
+        // Google News utilise parfois des URLs d'images dans le format:
+        // https://lh3.googleusercontent.com/...
+        // On peut essayer de chercher ce pattern dans le lien
+        if let range = link.range(of: "googleusercontent.com") {
+            // Extraire la partie de l'URL qui pourrait contenir l'image
+            let substring = link[..<range.upperBound]
+            // Chercher une URL complète d'image
+            if let imageRange = link.range(of: "https://", options: .backwards) {
+                let potentialImageURL = String(link[imageRange.lowerBound...])
+                if potentialImageURL.contains("googleusercontent") {
+                    return potentialImageURL
+                }
+            }
+        }
+        return nil
     }
     
     private func sanitize(description: String) -> String? {
@@ -171,10 +253,78 @@ extension NewsService: XMLParserDelegate {
     }
     
     private func extractFirstImageURL(from html: String) -> String? {
-        guard let range = html.range(of: "src=\"") else { return nil }
+        guard !html.isEmpty else { return nil }
+        
+        // Chercher différentes variantes d'URLs d'images dans le HTML
+        let patterns = [
+            // Pattern 1: src="url"
+            "src=[\"']([^\"']+\\.(jpg|jpeg|png|webp|gif|bmp)[^\"']*)[\"']",
+            // Pattern 2: url="url"
+            "url=[\"']([^\"']+\\.(jpg|jpeg|png|webp|gif|bmp)[^\"']*)[\"']",
+            // Pattern 3: data-src (lazy loading)
+            "data-src=[\"']([^\"']+\\.(jpg|jpeg|png|webp|gif|bmp)[^\"']*)[\"']",
+            // Pattern 4: data-lazy-src
+            "data-lazy-src=[\"']([^\"']+\\.(jpg|jpeg|png|webp|gif|bmp)[^\"']*)[\"']",
+            // Pattern 5: Chercher dans les balises img
+            "<img[^>]+src=[\"']([^\"']+)[\"']",
+            // Pattern 6: Chercher Google News image proxy
+            "https://[^\"'\\s]+googleusercontent\\.com/[^\"'\\s]+",
+            // Pattern 7: Chercher n'importe quelle URL d'image
+            "https?://[^\"'\\s]+\\.(jpg|jpeg|png|webp|gif|bmp)(\\?[^\"'\\s]*)?"
+        ]
+        
+        for pattern in patterns {
+            if let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive, .dotMatchesLineSeparators]),
+               let match = regex.firstMatch(in: html, range: NSRange(html.startIndex..., in: html)) {
+                
+                // Essayer d'extraire le premier groupe de capture
+                for i in 1..<match.numberOfRanges {
+                    if match.range(at: i).location != NSNotFound,
+                       let range = Range(match.range(at: i), in: html) {
+                        var url = String(html[range])
+                        
+                        // Nettoyer l'URL
+                        url = url.replacingOccurrences(of: "&amp;", with: "&")
+                        url = url.replacingOccurrences(of: "&lt;", with: "<")
+                        url = url.replacingOccurrences(of: "&gt;", with: ">")
+                        
+                        // Vérifier que c'est une URL valide
+                        if url.hasPrefix("http://") || url.hasPrefix("https://") {
+                            // Vérifier que c'est bien une image
+                            let lowercased = url.lowercased()
+                            if lowercased.contains(".jpg") || 
+                               lowercased.contains(".jpeg") || 
+                               lowercased.contains(".png") || 
+                               lowercased.contains(".webp") ||
+                               lowercased.contains(".gif") ||
+                               lowercased.contains("googleusercontent") ||
+                               lowercased.contains("image") {
+                                return url
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Fallback : chercher manuellement "src=" ou "url="
+        let searchStrings = ["src=\"", "src='", "url=\"", "url='", "data-src=\""]
+        for searchString in searchStrings {
+            if let range = html.range(of: searchString, options: .caseInsensitive) {
         let substring = html[range.upperBound...]
-        guard let endRange = substring.firstIndex(of: "\"") else { return nil }
-        return String(substring[..<endRange])
+                let quoteChar = searchString.last == "\"" ? "\"" : "'"
+                if let endRange = substring.firstIndex(of: Character(quoteChar)) {
+                    var url = String(substring[..<endRange])
+                    url = url.replacingOccurrences(of: "&amp;", with: "&")
+                    
+                    if url.hasPrefix("http://") || url.hasPrefix("https://") {
+                        return url
+                    }
+                }
+            }
+        }
+        
+        return nil
     }
     
     private func parseDate(_ value: String) -> Date? {

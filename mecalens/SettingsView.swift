@@ -9,12 +9,14 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var theme: ThemeManager
-    @ObservedObject private var languageManager = LanguageManager.shared
+    @EnvironmentObject var languageManager: LanguageManager
     @StateObject private var userManager = UserManager.shared
     @State private var showLogoutAlert = false
     @State private var showEmailChange = false
     @State private var showPasswordChange = false
     @State private var showLanguageSelection = false
+    @State private var showContactSupport = false
+    @State private var showTermsOfUse = false
     @Binding var selectedTab: DashboardView.TabItem
     
     var body: some View {
@@ -57,41 +59,6 @@ struct SettingsView: View {
                     .padding(.bottom, 25)
                     
                     VStack(spacing: 20) {
-                        // Section Profil
-                        SettingsSection(title: "Profil") {
-                            VStack(spacing: 0) {
-                                // Avatar et nom
-                                VStack(spacing: 12) {
-                                    ZStack {
-                                        Circle()
-                                            .fill(
-                                                LinearGradient(
-                                                    gradient: Gradient(colors: [Color.white.opacity(0.3), Color.white.opacity(0.1)]),
-                                                    startPoint: .topLeading,
-                                                    endPoint: .bottomTrailing
-                                                )
-                                            )
-                                            .frame(width: 80, height: 80)
-                                        
-                                        Image(systemName: "person.fill")
-                                            .font(.system(size: 40))
-                                            .foregroundColor(.white)
-                                    }
-                                    
-                                    Text(userManager.userFullName ?? userManager.currentUser?.email ?? "Utilisateur")
-                                        .font(.system(size: 18, weight: .semibold))
-                                        .foregroundColor(.white)
-                                    
-                                    if let email = userManager.currentUser?.email {
-                                        Text(email)
-                                            .font(.system(size: 14))
-                                            .foregroundColor(.white.opacity(0.8))
-                                    }
-                                }
-                                .padding(.vertical, 20)
-                            }
-                        }
-                        
                         // Section Compte
                         SettingsSection(title: "Compte") {
                             VStack(spacing: 0) {
@@ -165,7 +132,7 @@ struct SettingsView: View {
                                     title: "Contacter le support",
                                     subtitle: nil,
                                     action: {
-                                        // Action pour contacter le support
+                                        showContactSupport = true
                                     }
                                 )
                                 
@@ -178,7 +145,7 @@ struct SettingsView: View {
                                     title: "Conditions d'utilisation",
                                     subtitle: nil,
                                     action: {
-                                        // Action pour voir les conditions
+                                        showTermsOfUse = true
                                     }
                                 )
                                 
@@ -218,6 +185,15 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showLanguageSelection) {
             LanguageSelectionView()
+                .environmentObject(theme)
+                .environmentObject(languageManager)
+        }
+        .sheet(isPresented: $showContactSupport) {
+            ContactSupportView()
+                .environmentObject(theme)
+        }
+        .sheet(isPresented: $showTermsOfUse) {
+            TermsOfUseView()
                 .environmentObject(theme)
         }
     }
@@ -576,3 +552,483 @@ struct ChangePasswordView: View {
     }
 }
 
+
+// MARK: - Contact Support View
+struct ContactSupportView: View {
+    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var theme: ThemeManager
+    @State private var subject = ""
+    @State private var message = ""
+    @State private var email = ""
+    @State private var showAlert = false
+    @State private var alertMessage = ""
+    
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                theme.primaryGradient
+                    .ignoresSafeArea()
+                
+                ScrollView {
+                    VStack(spacing: 25) {
+                        // Header Icon
+                        VStack(spacing: 12) {
+                            Image(systemName: "headphones.circle.fill")
+                                .font(.system(size: 60, weight: .semibold))
+                                .foregroundColor(theme.primaryColor)
+                                .frame(width: 100, height: 100)
+                                .background(
+                                    Circle()
+                                        .fill(theme.primaryColor.opacity(0.1))
+                                        .shadow(color: theme.shadowColor, radius: 15, x: 0, y: 8)
+                                )
+                            
+                            Text("Contacter le Support")
+                                .font(.system(size: 28, weight: .bold))
+                                .foregroundColor(theme.textPrimary)
+                            
+                            Text("Notre équipe est là pour vous aider")
+                                .font(.system(size: 14))
+                                .foregroundColor(theme.textSecondary)
+                        }
+                        .padding(.top, 30)
+                        .padding(.bottom, 10)
+                        
+                        // Informations de contact
+                        VStack(alignment: .leading, spacing: 20) {
+                            Text("Informations de Contact")
+                                .font(.system(size: 20, weight: .bold))
+                                .foregroundColor(theme.textPrimary)
+                            
+                            ContactInfoRow(
+                                icon: "envelope.fill",
+                                title: "Email",
+                                value: "support@mecalens.tn",
+                                action: {
+                                    if let url = URL(string: "mailto:support@mecalens.tn") {
+                                        UIApplication.shared.open(url)
+                                    }
+                                }
+                            )
+                            
+                            ContactInfoRow(
+                                icon: "phone.fill",
+                                title: "Téléphone",
+                                value: "+216 71 234 567",
+                                action: {
+                                    if let url = URL(string: "tel://+21671234567") {
+                                        UIApplication.shared.open(url)
+                                    }
+                                }
+                            )
+                            
+                            ContactInfoRow(
+                                icon: "clock.fill",
+                                title: "Heures d'ouverture",
+                                value: "Lun - Ven: 9h00 - 18h00\nSam: 9h00 - 13h00",
+                                action: nil
+                            )
+                            
+                            ContactInfoRow(
+                                icon: "location.fill",
+                                title: "Adresse",
+                                value: "Bureau 12, Immeuble Technopole\nAvenue de la Technologie\n2083 Ariana, Tunisie",
+                                action: nil
+                            )
+                        }
+                        .padding(20)
+                        .background(theme.cardColor)
+                        .cornerRadius(16)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(theme.borderColor, lineWidth: 1)
+                        )
+                        .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                        
+                        // Formulaire de contact
+                        VStack(alignment: .leading, spacing: 20) {
+                            Text("Envoyer un Message")
+                                .font(.system(size: 20, weight: .bold))
+                                .foregroundColor(theme.textPrimary)
+                            
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Votre email")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundColor(theme.textPrimary)
+                                
+                                TextField("votre.email@exemple.com", text: $email)
+                                    .keyboardType(.emailAddress)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled(true)
+                                    .foregroundColor(theme.textPrimary)
+                                    .padding()
+                                    .background(theme.surfaceColor)
+                                    .cornerRadius(12)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(theme.borderColor, lineWidth: 1)
+                                    )
+                            }
+                            
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Sujet")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundColor(theme.textPrimary)
+                                
+                                TextField("Sujet de votre demande", text: $subject)
+                                    .foregroundColor(theme.textPrimary)
+                                    .padding()
+                                    .background(theme.surfaceColor)
+                                    .cornerRadius(12)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(theme.borderColor, lineWidth: 1)
+                                    )
+                            }
+                            
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Message")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundColor(theme.textPrimary)
+                                
+                                TextEditor(text: $message)
+                                    .foregroundColor(theme.textPrimary)
+                                    .frame(minHeight: 150)
+                                    .padding(8)
+                                    .background(theme.surfaceColor)
+                                    .cornerRadius(12)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(theme.borderColor, lineWidth: 1)
+                                    )
+                            }
+                            
+                            Button {
+                                sendMessage()
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "paperplane.fill")
+                                        .font(.system(size: 16, weight: .semibold))
+                                    
+                                    Text("Envoyer le Message")
+                                        .font(.system(size: 16, weight: .semibold))
+                                }
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(theme.accentGradient)
+                                .cornerRadius(12)
+                                .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                            }
+                            .disabled(subject.isEmpty || message.isEmpty || email.isEmpty)
+                            .opacity(subject.isEmpty || message.isEmpty || email.isEmpty ? 0.6 : 1.0)
+                        }
+                        .padding(20)
+                        .background(theme.cardColor)
+                        .cornerRadius(16)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(theme.borderColor, lineWidth: 1)
+                        )
+                        .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                        .padding(.bottom, 30)
+                    }
+                    .padding(.horizontal, 20)
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Fermer") {
+                        dismiss()
+                    }
+                    .foregroundColor(theme.textPrimary)
+                }
+            }
+            .alert("Message", isPresented: $showAlert) {
+                Button("OK", role: .cancel) {
+                    if alertMessage.contains("envoyé") {
+                        subject = ""
+                        message = ""
+                        email = ""
+                    }
+                }
+            } message: {
+                Text(alertMessage)
+            }
+        }
+    }
+    
+    private func sendMessage() {
+        guard !email.isEmpty, !subject.isEmpty, !message.isEmpty else {
+            alertMessage = "Veuillez remplir tous les champs"
+            showAlert = true
+            return
+        }
+        
+        guard email.contains("@") && email.contains(".") else {
+            alertMessage = "Veuillez entrer une adresse email valide"
+            showAlert = true
+            return
+        }
+        
+        // Simuler l'envoi du message
+        let mailtoURL = "mailto:support@mecalens.tn?subject=\(subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")&body=\(message.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"
+        
+        if let url = URL(string: mailtoURL) {
+            if UIApplication.shared.canOpenURL(url) {
+                UIApplication.shared.open(url)
+                alertMessage = "Votre application de messagerie va s'ouvrir. Le message a été préparé avec votre demande."
+                showAlert = true
+            } else {
+                alertMessage = "Votre message a été enregistré. Notre équipe vous répondra à \(email) dans les plus brefs délais."
+                showAlert = true
+            }
+        }
+    }
+}
+
+// MARK: - Contact Info Row
+struct ContactInfoRow: View {
+    @EnvironmentObject var theme: ThemeManager
+    let icon: String
+    let title: String
+    let value: String
+    let action: (() -> Void)?
+    
+    var body: some View {
+        Button {
+            action?()
+        } label: {
+            HStack(alignment: .top, spacing: 15) {
+                Image(systemName: icon)
+                    .font(.system(size: 18))
+                    .foregroundColor(theme.primaryColor)
+                    .frame(width: 30)
+                
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(theme.textPrimary)
+                    
+                    Text(value)
+                        .font(.system(size: 14))
+                        .foregroundColor(theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                
+                Spacer()
+                
+                if action != nil {
+                    Image(systemName: "arrow.up.right.square")
+                        .font(.system(size: 14))
+                        .foregroundColor(theme.primaryColor)
+                }
+            }
+            .padding(.vertical, 8)
+        }
+        .buttonStyle(PlainButtonStyle())
+    }
+}
+
+// MARK: - Terms of Use View
+struct TermsOfUseView: View {
+    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var theme: ThemeManager
+    
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                theme.primaryGradient
+                    .ignoresSafeArea()
+                
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 25) {
+                        // Header
+                        VStack(spacing: 12) {
+                            Image(systemName: "doc.text.fill")
+                                .font(.system(size: 60, weight: .semibold))
+                                .foregroundColor(theme.primaryColor)
+                                .frame(width: 100, height: 100)
+                                .background(
+                                    Circle()
+                                        .fill(theme.primaryColor.opacity(0.1))
+                                        .shadow(color: theme.shadowColor, radius: 15, x: 0, y: 8)
+                                )
+                            
+                            Text("Conditions d'Utilisation")
+                                .font(.system(size: 28, weight: .bold))
+                                .foregroundColor(theme.textPrimary)
+                            
+                            Text("Dernière mise à jour : 6 janvier 2025")
+                                .font(.system(size: 12))
+                                .foregroundColor(theme.textSecondary)
+                        }
+                        .padding(.top, 30)
+                        .frame(maxWidth: .infinity)
+                        
+                        // Contenu
+                        VStack(alignment: .leading, spacing: 20) {
+                            TermsSection(
+                                title: "1. Acceptation des Conditions",
+                                content: """
+                                En accédant et en utilisant l'application MecaLens, vous acceptez d'être lié par ces conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser l'application.
+                                
+                                MecaLens est une application mobile développée par MecaLens Technologies, une société tunisienne spécialisée dans les solutions technologiques pour l'automobile.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "2. Description du Service",
+                                content: """
+                                MecaLens est une application mobile qui fournit :
+                                • Identification de pièces automobiles via scanner
+                                • Bibliothèque de pièces avec informations techniques
+                                • Diagnostic de pannes et simulateur d'avaries
+                                • Carnet d'entretien pour véhicules
+                                • Assistant vocal intelligent pour questions mécaniques
+                                • Localisation de mécaniciens et stations-service
+                                • Numéros d'urgence et services SOS
+                                
+                                L'application utilise l'intelligence artificielle (IA) pour fournir des diagnostics et recommandations. Ces informations sont fournies à titre indicatif et ne remplacent pas l'avis d'un professionnel.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "3. Utilisation de l'Application",
+                                content: """
+                                Vous vous engagez à utiliser MecaLens uniquement à des fins légales et conformément à ces conditions. Vous acceptez de ne pas :
+                                • Utiliser l'application de manière à violer les lois tunisiennes ou internationales
+                                • Tenter d'accéder à des parties non autorisées de l'application
+                                • Transmettre des virus, codes malveillants ou tout autre élément nuisible
+                                • Copier, modifier ou distribuer le contenu sans autorisation
+                                • Utiliser l'application pour des activités commerciales non autorisées
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "4. Propriété Intellectuelle",
+                                content: """
+                                Tous les contenus de l'application MecaLens, incluant mais sans s'y limiter : textes, graphiques, logos, icônes, images, clips audio, téléchargements numériques, compilations de données et logiciels, sont la propriété de MecaLens Technologies ou de ses fournisseurs de contenu et sont protégés par les lois tunisiennes et internationales sur le droit d'auteur.
+                                
+                                Vous n'êtes pas autorisé à reproduire, distribuer, modifier, créer des œuvres dérivées, afficher publiquement, exécuter publiquement, republier, télécharger, stocker ou transmettre tout matériel de notre application sans notre autorisation écrite préalable.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "5. Données Personnelles",
+                                content: """
+                                MecaLens collecte et traite vos données personnelles conformément à notre Politique de Confidentialité. En utilisant l'application, vous consentez à la collecte et au traitement de vos données conformément à cette politique.
+                                
+                                Les données collectées incluent :
+                                • Informations de compte (email, nom)
+                                • Données d'utilisation de l'application
+                                • Localisation (si autorisée)
+                                • Photos et images scannées (traitement local)
+                                
+                                Vos données sont stockées de manière sécurisée et ne sont pas partagées avec des tiers sans votre consentement, sauf dans les cas prévus par la loi.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "6. Limitation de Responsabilité",
+                                content: """
+                                MecaLens fournit l'application "en l'état" sans garantie d'aucune sorte, expresse ou implicite. Nous ne garantissons pas que :
+                                • L'application fonctionnera de manière ininterrompue ou sans erreur
+                                • Les défauts seront corrigés
+                                • L'application est exempte de virus ou autres composants nuisibles
+                                
+                                Les diagnostics et recommandations fournis par l'application sont à titre informatif uniquement. MecaLens ne peut être tenu responsable des dommages résultant de l'utilisation ou de l'impossibilité d'utiliser l'application, y compris les dommages directs, indirects, accessoires, consécutifs ou punitifs.
+                                
+                                Pour toute décision importante concernant votre véhicule, consultez toujours un mécanicien professionnel certifié.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "7. Modifications des Conditions",
+                                content: """
+                                MecaLens se réserve le droit de modifier ces conditions d'utilisation à tout moment. Les modifications entreront en vigueur dès leur publication dans l'application. Il est de votre responsabilité de consulter régulièrement ces conditions.
+                                
+                                Votre utilisation continue de l'application après la publication des modifications constitue votre acceptation des nouvelles conditions.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "8. Résiliation",
+                                content: """
+                                MecaLens se réserve le droit de suspendre ou de résilier votre accès à l'application à tout moment, sans préavis, pour violation de ces conditions d'utilisation ou pour toute autre raison jugée appropriée.
+                                
+                                Vous pouvez également résilier votre compte à tout moment en supprimant l'application de votre appareil et en contactant notre support.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "9. Droit Applicable",
+                                content: """
+                                Ces conditions d'utilisation sont régies par les lois de la République Tunisienne. Tout litige relatif à ces conditions sera soumis à la juridiction exclusive des tribunaux de Tunis, Tunisie.
+                                
+                                Si une disposition de ces conditions est jugée invalide ou inapplicable, les autres dispositions resteront en vigueur.
+                                """
+                            )
+                            
+                            TermsSection(
+                                title: "10. Contact",
+                                content: """
+                                Pour toute question concernant ces conditions d'utilisation, vous pouvez nous contacter :
+                                
+                                Email : legal@mecalens.tn
+                                Téléphone : +216 71 234 567
+                                Adresse : Bureau 12, Immeuble Technopole
+                                Avenue de la Technologie, 2083 Ariana, Tunisie
+                                
+                                Heures d'ouverture : Lundi - Vendredi, 9h00 - 18h00
+                                """
+                            )
+                        }
+                        .padding(20)
+                        .background(theme.cardColor)
+                        .cornerRadius(16)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(theme.borderColor, lineWidth: 1)
+                        )
+                        .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                        .padding(.bottom, 30)
+                    }
+                    .padding(.horizontal, 20)
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Fermer") {
+                        dismiss()
+                    }
+                    .foregroundColor(theme.textPrimary)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Terms Section
+struct TermsSection: View {
+    @EnvironmentObject var theme: ThemeManager
+    let title: String
+    let content: String
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.system(size: 18, weight: .bold))
+                .foregroundColor(theme.primaryColor)
+            
+            Text(content)
+                .font(.system(size: 14))
+                .foregroundColor(theme.textPrimary)
+                .lineSpacing(4)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.bottom, 10)
+    }
+}

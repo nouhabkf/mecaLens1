@@ -17,17 +17,17 @@ class ThemeManager: ObservableObject {
     
     // MARK: - Mechanical Theme Colors
     
-    // Primary colors - Industrial orange/red
+    // Primary colors - Professional violet
     var primaryColor: Color {
-        isDarkMode ? Color(red: 0.95, green: 0.4, blue: 0.2) : Color(red: 0.85, green: 0.3, blue: 0.15)
+        isDarkMode ? Color(red: 0.7, green: 0.5, blue: 0.9) : Color(red: 0.6, green: 0.4, blue: 0.8)
     }
     
     var primaryDark: Color {
-        isDarkMode ? Color(red: 0.75, green: 0.3, blue: 0.15) : Color(red: 0.7, green: 0.25, blue: 0.1)
+        isDarkMode ? Color(red: 0.55, green: 0.35, blue: 0.75) : Color(red: 0.5, green: 0.3, blue: 0.7)
     }
     
     var primaryLight: Color {
-        isDarkMode ? Color(red: 1.0, green: 0.5, blue: 0.3) : Color(red: 0.95, green: 0.45, blue: 0.25)
+        isDarkMode ? Color(red: 0.8, green: 0.65, blue: 0.95) : Color(red: 0.75, green: 0.6, blue: 0.95)
     }
     
     // Secondary colors - Steel gray

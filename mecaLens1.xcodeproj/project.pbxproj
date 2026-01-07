@@ -7,184 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		425DD9C52EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F82EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DD9C62EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8ED2EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DD9C72EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD90B2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DD9C82EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8EC2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9C92EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9472EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DD9CA2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9B62EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9CB2EDCEEF0006BCC41 /* téléchargement (5).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D02EDCEEF0006BCC41 /* téléchargement (5).jpeg */; };
-		425DD9CC2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9B32EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9CD2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD90A2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9CE2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9342EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9CF2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD91A2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9D02EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9302EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9D12EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F42EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9D22EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9522EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DD9D32EDCEEF0006BCC41 /* altvwpolo5.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9412EDCEEF0006BCC41 /* altvwpolo5.jpeg */; };
-		425DD9D42EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9AB2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9D52EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD98C2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9D62EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F12EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9D72EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9122EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9D82EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9312EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DD9D92EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8CD2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9DA2EDCEEF0006BCC41 /* nissant.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9282EDCEEF0006BCC41 /* nissant.jpeg */; };
-		425DD9DB2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9392EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9DC2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD95B2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9DD2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9612EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9DE2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A62EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9DF2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD93A2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9E02EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9722EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9E12EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8FE2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9E22EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD92B2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9E32EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9712EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9E42EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F62EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9E52EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F52EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9E62EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD97C2EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DD9E72EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9942EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9E82EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD94E2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9E92EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9502EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9EA2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD94A2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9EB2EDCEEF0006BCC41 /* altpg2063.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9402EDCEEF0006BCC41 /* altpg2063.jpeg */; };
-		425DD9EC2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD98D2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9ED2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E82EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9EE2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9772EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9EF2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD96B2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DD9F02EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9492EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9F12EDCEEF0006BCC41 /* téléchargement (6).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D12EDCEEF0006BCC41 /* téléchargement (6).jpeg */; };
-		425DD9F22EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9732EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DD9F32EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9642EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DD9F42EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9922EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9F52EDCEEF0006BCC41 /* altpg2062.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD93F2EDCEEF0006BCC41 /* altpg2062.jpeg */; };
-		425DD9F62EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9C12EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9F72EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A72EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9F82EDCEEF0006BCC41 /* nissan.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9272EDCEEF0006BCC41 /* nissan.jpeg */; };
-		425DD9F92EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E32EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9FA2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9B42EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DD9FB2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9092EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9FC2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E42EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9FD2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9062EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DD9FE2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8FB2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DD9FF2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8FF2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA002EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9982EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA012EDCEEF0006BCC41 /* téléchargement (5).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F22EDCEEF0006BCC41 /* téléchargement (5).jpeg */; };
-		425DDA022EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9912EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA032EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9692EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA042EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8FA2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA052EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9442EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA062EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9072EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA072EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8EB2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA082EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A52EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA092EDCEEF0006BCC41 /* altvwpolo52.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9422EDCEEF0006BCC41 /* altvwpolo52.jpeg */; };
-		425DDA0A2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9752EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA0B2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D42EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA0C2EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8CF2EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DDA0D2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD90D2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA0E2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD95F2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA0F2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9992EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA102EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD99F2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA112EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9562EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA122EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E02EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA132EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9112EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA142EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9022EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA152EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A22EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA162EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9212EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA172EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9032EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA182EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E92EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA192EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9242EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA1A2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9542EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA1B2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9682EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA1C2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD91D2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA1D2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A02EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA1E2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A82EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA1F2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9AF2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA202EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9C02EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA212EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD90E2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA222EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E22EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA232EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9C22EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA242EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9872EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA252EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9222EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA262EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD92A2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA272EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9BB2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA282EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9232EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA292EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9BC2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA2A2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9132EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA2B2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9512EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA2C2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9862EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA2D2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D72EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA2E2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9462EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA2F2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD91E2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA302EDCEEF0006BCC41 /* images.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD95D2EDCEEF0006BCC41 /* images.jpeg */; };
-		425DDA312EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E72EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA322EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9702EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA332EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9622EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA342EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8FD2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA352EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD92C2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA362EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD95E2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA372EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD92F2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA382EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9802EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA392EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9B82EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA3A2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9902EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA3B2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD93B2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA3C2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD97B2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA3D2EDCEEF0006BCC41 /* téléchargement (7).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9812EDCEEF0006BCC41 /* téléchargement (7).jpeg */; };
-		425DDA3E2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9332EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA3F2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD94D2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA402EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9192EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA412EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD99D2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA422EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD99E2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA432EDCEEF0006BCC41 /* infiniti (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9262EDCEEF0006BCC41 /* infiniti (3).jpeg */; };
-		425DDA442EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9BE2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA452EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9362EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA462EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D32EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA472EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9632EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA482EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D92EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA492EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9182EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA4A2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8CB2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA4B2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8DF2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA4C2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD96D2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA4D2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9AC2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA4E2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9782EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA4F2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8CC2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA502EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F02EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA512EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD91F2EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DDA522EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9012EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA532EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8E62EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA542EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D52EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DDA552EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9352EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA562EDCEEF0006BCC41 /* alternateurgeneral.webp in Resources */ = {isa = PBXBuildFile; fileRef = 425DD93D2EDCEEF0006BCC41 /* alternateurgeneral.webp */; };
-		425DDA572EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD99A2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA582EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9AE2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA592EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD97F2EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA5A2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9672EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA5B2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9B12EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA5C2EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD90F2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA5D2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9762EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA5E2EDCEEF0006BCC41 /* téléchargement (4).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9A32EDCEEF0006BCC41 /* téléchargement (4).jpeg */; };
-		425DDA5F2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8DC2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA602EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9BD2EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA612EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8DE2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA622EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9452EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA632EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD92D2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA642EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD95A2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA652EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8D82EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA662EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD98E2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA672EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9892EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA682EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD97E2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA692EDCEEF0006BCC41 /* téléchargement (2).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9952EDCEEF0006BCC41 /* téléchargement (2).jpeg */; };
-		425DDA6A2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD97A2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA6B2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8F72EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA6C2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8CE2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA6D2EDCEEF0006BCC41 /* téléchargement (3).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD94B2EDCEEF0006BCC41 /* téléchargement (3).jpeg */; };
-		425DDA6E2EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9552EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA6F2EDCEEF0006BCC41 /* téléchargement.jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD8DB2EDCEEF0006BCC41 /* téléchargement.jpeg */; };
-		425DDA702EDCEEF0006BCC41 /* téléchargement (1).jpeg in Resources */ = {isa = PBXBuildFile; fileRef = 425DD9842EDCEEF0006BCC41 /* téléchargement (1).jpeg */; };
-		425DDA712EDCEEF0006BCC41 /* altpeugeot206.webp in Resources */ = {isa = PBXBuildFile; fileRef = 425DD93E2EDCEEF0006BCC41 /* altpeugeot206.webp */; };
+		A1B2C3D4E5F6A7B8C9D0E1F2A3 /* AddPartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A7B8C9D0E1F2A4 /* AddPartView.swift */; };
+		C1A2T3E4G5O6R7Y8S9E0L1E2C3T4I5O6N7V8I9E0W1 /* CategorySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A2T3E4G5O6R7Y8S9E0L1E2C3T4I5O6N7V8I9E0W2 /* CategorySelectionView.swift */; };
+		D0D5E8496277F4D93BE810107 /* mecalens/Community/Services/DiscussionPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D5E8496277F4D93BE810108 /* mecalens/Community/Services/DiscussionPersistence.swift */; };
+		D2590DFD59CA64CA1B16D5643 /* mecalens/Community/Views/CreateQuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2590DFD59CA64CA1B16D5644 /* mecalens/Community/Views/CreateQuestionView.swift */; };
+		D316D6FC84ED04CFE91F8CD6D /* mecalens/Community/Models/Discussion.swift in Sources */ = {isa = PBXBuildFile; fileRef = D316D6FC84ED04CFE91F8CD6E /* mecalens/Community/Models/Discussion.swift */; };
+		D3736C78F0FAD42EBAB256F72 /* mecalens/Community/Views/UserGarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3736C78F0FAD42EBAB256F73 /* mecalens/Community/Views/UserGarageView.swift */; };
+		D59CE29BAF6CE49DF85BE4E5E /* mecalens/Community/Views/PartDiscussionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D59CE29BAF6CE49DF85BE4E5F /* mecalens/Community/Views/PartDiscussionView.swift */; };
+		D666D6FEFD3C3435A930EC6D3 /* mecalens/Community/Services/DiscussionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D666D6FEFD3C3435A930EC6D4 /* mecalens/Community/Services/DiscussionService.swift */; };
+		D6EE9931AA6384D78843B0F38 /* mecalens/Community/Services/CommunityAssistantService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6EE9931AA6384D78843B0F39 /* mecalens/Community/Services/CommunityAssistantService.swift */; };
+		D7512F50A47F640EA888C436C /* mecalens/Community/Models/UserGarage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7512F50A47F640EA888C436D /* mecalens/Community/Models/UserGarage.swift */; };
 		D8311C1A2ED4849100DADB7C /* NotificationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8311C192ED4849100DADB7C /* NotificationStore.swift */; };
 		D8311C1D2ED484C500DADB7C /* NewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8311C1C2ED484C500DADB7C /* NewsService.swift */; };
 		D8311C1F2ED484E300DADB7C /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8311C1E2ED484E300DADB7C /* NotificationsView.swift */; };
 		D8311C212ED4851D00DADB7C /* NewsRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8311C202ED4851D00DADB7C /* NewsRowView.swift */; };
 		D8311C232ED4853F00DADB7C /* NewsCarouselView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8311C222ED4853F00DADB7C /* NewsCarouselView.swift */; };
+		D8311C242ED4854F00DADB7C /* YOLOService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8311C252ED4854F00DADB7C /* YOLOService.swift */; };
 		D8783B5C2EC4E85F00157731 /* mecaLens1App.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783B5B2EC4E85F00157731 /* mecaLens1App.swift */; };
 		D8783B5E2EC4E85F00157731 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783B5D2EC4E85F00157731 /* ContentView.swift */; };
 		D8783B602EC4E86000157731 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D8783B5F2EC4E86000157731 /* Assets.xcassets */; };
@@ -222,6 +60,66 @@
 		D8783BB02EC4EFC000157731 /* AIRecommendationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BB12EC4EFC000157731 /* AIRecommendationService.swift */; };
 		D8783BB22EC4EFD000157731 /* AIEducationalSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BB32EC4EFD000157731 /* AIEducationalSheetView.swift */; };
 		D8783BB42EC4EFE000157731 /* LibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BB52EC4EFE000157731 /* LibraryService.swift */; };
+		D8783BB62EC4EFF000157731 /* MapsMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BB72EC4EFF000157731 /* MapsMainView.swift */; };
+		D8783BB82EC4F00000157731 /* SOSView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BB92EC4F00000157731 /* SOSView.swift */; };
+		D8783BBA2EC4F01000157731 /* MechanicsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BBB2EC4F01000157731 /* MechanicsView.swift */; };
+		D8783BBC2EC4F02000157731 /* MechanicsCallListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BBD2EC4F02000157731 /* MechanicsCallListView.swift */; };
+		D8783BBE2EC4F03000157731 /* MechanicsMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BBF2EC4F03000157731 /* MechanicsMapView.swift */; };
+		D8783BC02EC4F04000157731 /* StationsMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BC12EC4F04000157731 /* StationsMapView.swift */; };
+		D8783BC22EC4F05000157731 /* RecentPartsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BC32EC4F05000157731 /* RecentPartsStore.swift */; };
+		D8783BC42EC4F06000157731 /* AddContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BC52EC4F06000157731 /* AddContentView.swift */; };
+		D8783BC62EC4F07000157731 /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BC72EC4F07000157731 /* FavoritesStore.swift */; };
+		D8783BC82EC4F08000157731 /* mecalens/Maintenance/Models/Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BC92EC4F08000157731 /* mecalens/Maintenance/Models/Vehicle.swift */; };
+		D8783BCA2EC4F09000157731 /* mecalens/Maintenance/Models/MaintenancePlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BCB2EC4F09000157731 /* mecalens/Maintenance/Models/MaintenancePlan.swift */; };
+		D8783BCC2EC4F0A000157731 /* mecalens/Maintenance/Services/MaintenanceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BCD2EC4F0A000157731 /* mecalens/Maintenance/Services/MaintenanceEngine.swift */; };
+		D8783BCE2EC4F0B000157731 /* mecalens/Maintenance/Services/NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BCF2EC4F0B000157731 /* mecalens/Maintenance/Services/NotificationManager.swift */; };
+		D8783BD02EC4F0C000157731 /* mecalens/Maintenance/Services/PDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BD12EC4F0C000157731 /* mecalens/Maintenance/Services/PDFExporter.swift */; };
+		D8783BD22EC4F0D000157731 /* mecalens/Maintenance/Services/MaintenancePersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BD32EC4F0D000157731 /* mecalens/Maintenance/Services/MaintenancePersistence.swift */; };
+		D8783BD42EC4F0E000157731 /* mecalens/Maintenance/ViewModels/MaintenanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BD52EC4F0E000157731 /* mecalens/Maintenance/ViewModels/MaintenanceViewModel.swift */; };
+		D8783BD62EC4F0F000157731 /* mecalens/Maintenance/Views/MaintenanceHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BD72EC4F0F000157731 /* mecalens/Maintenance/Views/MaintenanceHomeView.swift */; };
+		D8783BD82EC4F10000157731 /* mecalens/Maintenance/Views/AddVehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BD92EC4F10000157731 /* mecalens/Maintenance/Views/AddVehicleView.swift */; };
+		D8783BDA2EC4F11000157731 /* mecalens/Maintenance/Views/VehicleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BDB2EC4F11000157731 /* mecalens/Maintenance/Views/VehicleDetailView.swift */; };
+		D8783BDE2EC4F13000157731 /* mecalens/Maintenance/Views/MaintenanceHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BDF2EC4F13000157731 /* mecalens/Maintenance/Views/MaintenanceHistoryView.swift */; };
+		D8783BE02EC4F14000157731 /* mecalens/Maintenance/Mocks/MockDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BE12EC4F14000157731 /* mecalens/Maintenance/Mocks/MockDataProvider.swift */; };
+		D8783BE22EC4F15000157731 /* mecalens/FaultSimulator/Models/Fault.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BE32EC4F15000157731 /* mecalens/FaultSimulator/Models/Fault.swift */; };
+		D8783BE42EC4F16000157731 /* mecalens/FaultSimulator/Services/FaultEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BE52EC4F16000157731 /* mecalens/FaultSimulator/Services/FaultEngine.swift */; };
+		D8783BE62EC4F17000157731 /* mecalens/FaultSimulator/Services/FaultPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BE72EC4F17000157731 /* mecalens/FaultSimulator/Services/FaultPersistence.swift */; };
+		D8783BE82EC4F18000157731 /* mecalens/FaultSimulator/ViewModels/FaultSimulatorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BE92EC4F18000157731 /* mecalens/FaultSimulator/ViewModels/FaultSimulatorViewModel.swift */; };
+		D8783BEA2EC4F19000157731 /* mecalens/FaultSimulator/Views/FaultSimulatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BEB2EC4F19000157731 /* mecalens/FaultSimulator/Views/FaultSimulatorView.swift */; };
+		D8783BEC2EC4F1A000157731 /* mecalens/FaultSimulator/Views/FaultContextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BED2EC4F1A000157731 /* mecalens/FaultSimulator/Views/FaultContextView.swift */; };
+		D8783BEE2EC4F1B000157731 /* mecalens/FaultSimulator/Views/DiagnosisDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BEF2EC4F1B000157731 /* mecalens/FaultSimulator/Views/DiagnosisDetailView.swift */; };
+		D8783BF02EC4F1C000157731 /* mecalens/FaultSimulator/Components/MiniAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BF12EC4F1C000157731 /* mecalens/FaultSimulator/Components/MiniAnimationView.swift */; };
+		D8783BF22EC4F1D000157731 /* mecalens/Maintenance/Models/MaintenanceEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BF32EC4F1D000157731 /* mecalens/Maintenance/Models/MaintenanceEntry.swift */; };
+		R1E2M3I4N5D6E7R8S9W0I1F2T3S4W5I6F7T8 /* mecalens/Maintenance/Models/Reminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = R1E2M3I4N5D6E7R8S9W0I1F2T3S4W5I6F7T9 /* mecalens/Maintenance/Models/Reminder.swift */; };
+		D8783BF42EC4F1E000157731 /* mecalens/Maintenance/Services/MaintenanceAssistantService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BF52EC4F1E000157731 /* mecalens/Maintenance/Services/MaintenanceAssistantService.swift */; };
+		D8783BF62EC4F1F000157731 /* mecalens/Maintenance/Views/AddEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BF72EC4F1F000157731 /* mecalens/Maintenance/Views/AddEntryView.swift */; };
+		A1D2D3R4E5M6I7N8D9E0R1S2V3I4E5W6 /* mecalens/Maintenance/Views/AddRemindersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D2D3R4E5M6I7N8D9E0R1S2V3I4E5W7 /* mecalens/Maintenance/Views/AddRemindersView.swift */; };
+		D8783BF82EC4F20000157731 /* mecalens/Maintenance/Views/EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8783BF92EC4F20000157731 /* mecalens/Maintenance/Views/EntryDetailView.swift */; };
+		D8A9B2C3D4E5F6A7B8C9D0E1F2 /* mecalens/Community/Views/CommunityMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A9B2C3D4E5F6A7B8C9D0E1F3 /* mecalens/Community/Views/CommunityMainView.swift */; };
+		DA282D3AD7F0140FBA5E4A668 /* mecalens/Community/Services/UserGarageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA282D3AD7F0140FBA5E4A669 /* mecalens/Community/Services/UserGarageService.swift */; };
+		DDE7BF306FA5E4B19BFF3B643 /* mecalens/Community/Views/DiscussionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE7BF306FA5E4B19BFF3B644 /* mecalens/Community/Views/DiscussionDetailView.swift */; };
+		DE178F67B6FFC472DB7A9D4CB /* mecalens/Community/Components/PartShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE178F67B6FFC472DB7A9D4CC /* mecalens/Community/Components/PartShareCard.swift */; };
+		E1L2E3C4T5R6I7C8A9L0C1I2R3C4U5 /* mecalens/MechanicalGames/Views/ElectricalCircuitGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1L2E3C4T5R6I7C8A9L0C1I2R3C4U6 /* mecalens/MechanicalGames/Views/ElectricalCircuitGameView.swift */; };
+		C1O2U3R4S5E6M7O8D9E0L1S2W3I4F5 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1O2U3R4S5E6M7O8D9E0L1S2W3I4F6 /* Course.swift */; };
+		C1O2U3R4S5E6C7O8N9T0E1N2T3S4E5R6V /* CourseContentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1O2U3R4S5E6C7O8N9T0E1N2T3S4E5R7 /* CourseContentService.swift */; };
+		C1O2U3R4S5E6D7E8T9A0I1L2V3I4E5W6 /* CourseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1O2U3R4S5E6D7E8T9A0I1L2V3I4E5W7 /* CourseDetailView.swift */; };
+		E1N2G3A4S5S6E7M8B9L0Y1V2I3E4 /* mecalens/MechanicalGames/Views/EngineAssemblyGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1N2G3A4S5S6E7M8B9L0Y1V2I3E5 /* mecalens/MechanicalGames/Views/EngineAssemblyGameView.swift */; };
+		E1N2G3I4N5E6A7S8S9E0M1B2L3Y4 /* mecalens/MechanicalGames/Models/EnginePart.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1N2G3I4N5E6A7S8S9E0M1B2L3Y5 /* mecalens/MechanicalGames/Models/EnginePart.swift */; };
+		F1A2B3C4D5E6F7A8B9C0D1E2F3 /* mecalens/Community/Views/CommunityFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7A8B9C0D1E2F4 /* mecalens/Community/Views/CommunityFeedView.swift */; };
+		F1A2U3L4T5D6I7A8G9N0O1S2I3S4 /* mecalens/MechanicalGames/Views/FaultDiagnosisGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2U3L4T5D6I7A8G9N0O1S2I3S5 /* mecalens/MechanicalGames/Views/FaultDiagnosisGameView.swift */; };
+		F1A2U3L4T5S6C7E8N9A0R1I2O3S4 /* mecalens/MechanicalGames/Models/FaultScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2U3L4T5S6C7E8N9A0R1I2O3S5 /* mecalens/MechanicalGames/Models/FaultScenario.swift */; };
+		F2B3C4D5E6F7A8B9C0D1E2F3A4 /* mecalens/Community/Views/CreatePostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B3C4D5E6F7A8B9C0D1E2F3A5 /* mecalens/Community/Views/CreatePostView.swift */; };
+		F3C4D5E6F7A8B9C0D1E2F3A4B5 /* mecalens/Community/Components/PostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C4D5E6F7A8B9C0D1E2F3A4B6 /* mecalens/Community/Components/PostCard.swift */; };
+		G1A2M3E4A5I6S7E8R9V0I1C2E3 /* mecalens/MechanicalGames/Services/GameAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = G1A2M3E4A5I6S7E8R9V0I1C2E4 /* mecalens/MechanicalGames/Services/GameAIService.swift */; };
+		G1A2M3E4S5T6W7O8D9V0I1E2W3 /* Games2DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = G1A2M3E4S5T6W7O8D9V0I1E2W4 /* Games2DView.swift */; };
+		M1E2C3H4A5D6V7E8N9T0U1R2E3V4 /* MechanicalAdventureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1E2C3H4A5D6V7E8N9T0U1R2E3V5 /* MechanicalAdventureView.swift */; };
+		M1E2C3H4A5L6A7B8O9R0A1T2O3R4 /* MechanicalLaboratoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1E2C3H4A5L6A7B8O9R0A1T2O3R5 /* MechanicalLaboratoryView.swift */; };
+		C1O2M3P4R5E6S7S8I9O0N1C2A3L4C5 /* CompressionCalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1O2M3P4R5E6S7S8I9O0N1C2A3L4C6 /* CompressionCalculatorView.swift */; };
+		P1E2R3F4O5R6M7A8N9C0E1A2N3A4L5Y6 /* PerformanceAnalyzerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = P1E2R3F4O5R6M7A8N9C0E1A2N3A4L5Y7 /* PerformanceAnalyzerView.swift */; };
+		F1U2E3L4C5O6N7S8U9M0P1T2I3O4N5C6 /* FuelConsumptionCalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1U2E3L4C5O6N7S8U9M0P1T2I3O4N5C6A7 /* FuelConsumptionCalculatorView.swift */; };
+		M1E2C3H4A5N6I7C8A9L0Q1U2I3Z4 /* mecalens/MechanicalGames/Views/MechanicalQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1E2C3H4A5N6I7C8A9L0Q1U2I3Z5 /* mecalens/MechanicalGames/Views/MechanicalQuizView.swift */; };
+		M1S2Y3S4T5E6M7E8C9A0N1I2C3 /* MechanicalSystemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = M1S2Y3S4T5E6M7E8C9A0N1I2C4 /* MechanicalSystemView.swift */; };
+		Q1U2I3Z4Q5U6E7S8T9I0O1N2S3W4 /* mecalens/MechanicalGames/Models/QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = Q1U2I3Z4Q5U6E7S8T9I0O1N2S3W5 /* mecalens/MechanicalGames/Models/QuizQuestion.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -398,11 +296,22 @@
 		425DD9C02EDCEEF0006BCC41 /* téléchargement.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "téléchargement.jpeg"; sourceTree = "<group>"; };
 		425DD9C12EDCEEF0006BCC41 /* téléchargement (1).jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "téléchargement (1).jpeg"; sourceTree = "<group>"; };
 		425DD9C22EDCEEF0006BCC41 /* téléchargement (2).jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "téléchargement (2).jpeg"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6A7B8C9D0E1F2A4 /* AddPartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPartView.swift; sourceTree = "<group>"; };
+		C1A2T3E4G5O6R7Y8S9E0L1E2C3T4I5O6N7V8I9E0W2 /* CategorySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorySelectionView.swift; sourceTree = "<group>"; };
+		D0D5E8496277F4D93BE810108 /* mecalens/Community/Services/DiscussionPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Services/DiscussionPersistence.swift; sourceTree = "<group>"; };
+		D2590DFD59CA64CA1B16D5644 /* mecalens/Community/Views/CreateQuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/CreateQuestionView.swift; sourceTree = "<group>"; };
+		D316D6FC84ED04CFE91F8CD6E /* mecalens/Community/Models/Discussion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Models/Discussion.swift; sourceTree = "<group>"; };
+		D3736C78F0FAD42EBAB256F73 /* mecalens/Community/Views/UserGarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/UserGarageView.swift; sourceTree = "<group>"; };
+		D59CE29BAF6CE49DF85BE4E5F /* mecalens/Community/Views/PartDiscussionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/PartDiscussionView.swift; sourceTree = "<group>"; };
+		D666D6FEFD3C3435A930EC6D4 /* mecalens/Community/Services/DiscussionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Services/DiscussionService.swift; sourceTree = "<group>"; };
+		D6EE9931AA6384D78843B0F39 /* mecalens/Community/Services/CommunityAssistantService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Services/CommunityAssistantService.swift; sourceTree = "<group>"; };
+		D7512F50A47F640EA888C436D /* mecalens/Community/Models/UserGarage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Models/UserGarage.swift; sourceTree = "<group>"; };
 		D8311C192ED4849100DADB7C /* NotificationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationStore.swift; sourceTree = "<group>"; };
 		D8311C1C2ED484C500DADB7C /* NewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsService.swift; sourceTree = "<group>"; };
 		D8311C1E2ED484E300DADB7C /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
 		D8311C202ED4851D00DADB7C /* NewsRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsRowView.swift; sourceTree = "<group>"; };
 		D8311C222ED4853F00DADB7C /* NewsCarouselView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsCarouselView.swift; sourceTree = "<group>"; };
+		D8311C252ED4854F00DADB7C /* YOLOService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YOLOService.swift; sourceTree = "<group>"; };
 		D8783B582EC4E85F00157731 /* mecaLens1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mecaLens1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D8783B5B2EC4E85F00157731 /* mecaLens1App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecaLens1App.swift; sourceTree = "<group>"; };
 		D8783B5D2EC4E85F00157731 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -441,6 +350,67 @@
 		D8783BB12EC4EFC000157731 /* AIRecommendationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIRecommendationService.swift; sourceTree = "<group>"; };
 		D8783BB32EC4EFD000157731 /* AIEducationalSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIEducationalSheetView.swift; sourceTree = "<group>"; };
 		D8783BB52EC4EFE000157731 /* LibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryService.swift; sourceTree = "<group>"; };
+		D8783BB72EC4EFF000157731 /* MapsMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsMainView.swift; sourceTree = "<group>"; };
+		D8783BB92EC4F00000157731 /* SOSView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSView.swift; sourceTree = "<group>"; };
+		D8783BBB2EC4F01000157731 /* MechanicsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicsView.swift; sourceTree = "<group>"; };
+		D8783BBD2EC4F02000157731 /* MechanicsCallListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicsCallListView.swift; sourceTree = "<group>"; };
+		D8783BBF2EC4F03000157731 /* MechanicsMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicsMapView.swift; sourceTree = "<group>"; };
+		D8783BC12EC4F04000157731 /* StationsMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationsMapView.swift; sourceTree = "<group>"; };
+		D8783BC32EC4F05000157731 /* RecentPartsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentPartsStore.swift; sourceTree = "<group>"; };
+		D8783BC52EC4F06000157731 /* AddContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddContentView.swift; sourceTree = "<group>"; };
+		D8783BC72EC4F07000157731 /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
+		D8783BC92EC4F08000157731 /* mecalens/Maintenance/Models/Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Models/Vehicle.swift; sourceTree = "<group>"; };
+		D8783BCB2EC4F09000157731 /* mecalens/Maintenance/Models/MaintenancePlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Models/MaintenancePlan.swift; sourceTree = "<group>"; };
+		D8783BCD2EC4F0A000157731 /* mecalens/Maintenance/Services/MaintenanceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Services/MaintenanceEngine.swift; sourceTree = "<group>"; };
+		D8783BCF2EC4F0B000157731 /* mecalens/Maintenance/Services/NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Services/NotificationManager.swift; sourceTree = "<group>"; };
+		D8783BD12EC4F0C000157731 /* mecalens/Maintenance/Services/PDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Services/PDFExporter.swift; sourceTree = "<group>"; };
+		D8783BD32EC4F0D000157731 /* mecalens/Maintenance/Services/MaintenancePersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Services/MaintenancePersistence.swift; sourceTree = "<group>"; };
+		D8783BD52EC4F0E000157731 /* mecalens/Maintenance/ViewModels/MaintenanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/ViewModels/MaintenanceViewModel.swift; sourceTree = "<group>"; };
+		D8783BD72EC4F0F000157731 /* mecalens/Maintenance/Views/MaintenanceHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/MaintenanceHomeView.swift; sourceTree = "<group>"; };
+		D8783BD92EC4F10000157731 /* mecalens/Maintenance/Views/AddVehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/AddVehicleView.swift; sourceTree = "<group>"; };
+		D8783BDB2EC4F11000157731 /* mecalens/Maintenance/Views/VehicleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/VehicleDetailView.swift; sourceTree = "<group>"; };
+		D8783BDD2EC4F12000157731 /* mecalens/Maintenance/Views/TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/TaskDetailView.swift; sourceTree = "<group>"; };
+		D8783BDF2EC4F13000157731 /* mecalens/Maintenance/Views/MaintenanceHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/MaintenanceHistoryView.swift; sourceTree = "<group>"; };
+		D8783BE12EC4F14000157731 /* mecalens/Maintenance/Mocks/MockDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Mocks/MockDataProvider.swift; sourceTree = "<group>"; };
+		D8783BE32EC4F15000157731 /* mecalens/FaultSimulator/Models/Fault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Models/Fault.swift; sourceTree = "<group>"; };
+		D8783BE52EC4F16000157731 /* mecalens/FaultSimulator/Services/FaultEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Services/FaultEngine.swift; sourceTree = "<group>"; };
+		D8783BE72EC4F17000157731 /* mecalens/FaultSimulator/Services/FaultPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Services/FaultPersistence.swift; sourceTree = "<group>"; };
+		D8783BE92EC4F18000157731 /* mecalens/FaultSimulator/ViewModels/FaultSimulatorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/ViewModels/FaultSimulatorViewModel.swift; sourceTree = "<group>"; };
+		D8783BEB2EC4F19000157731 /* mecalens/FaultSimulator/Views/FaultSimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Views/FaultSimulatorView.swift; sourceTree = "<group>"; };
+		D8783BED2EC4F1A000157731 /* mecalens/FaultSimulator/Views/FaultContextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Views/FaultContextView.swift; sourceTree = "<group>"; };
+		D8783BEF2EC4F1B000157731 /* mecalens/FaultSimulator/Views/DiagnosisDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Views/DiagnosisDetailView.swift; sourceTree = "<group>"; };
+		D8783BF12EC4F1C000157731 /* mecalens/FaultSimulator/Components/MiniAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/FaultSimulator/Components/MiniAnimationView.swift; sourceTree = "<group>"; };
+		D8783BF32EC4F1D000157731 /* mecalens/Maintenance/Models/MaintenanceEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Models/MaintenanceEntry.swift; sourceTree = "<group>"; };
+		R1E2M3I4N5D6E7R8S9W0I1F2T3S4W5I6F7T9 /* mecalens/Maintenance/Models/Reminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Models/Reminder.swift; sourceTree = "<group>"; };
+		D8783BF52EC4F1E000157731 /* mecalens/Maintenance/Services/MaintenanceAssistantService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Services/MaintenanceAssistantService.swift; sourceTree = "<group>"; };
+		D8783BF72EC4F1F000157731 /* mecalens/Maintenance/Views/AddEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/AddEntryView.swift; sourceTree = "<group>"; };
+		A1D2D3R4E5M6I7N8D9E0R1S2V3I4E5W7 /* mecalens/Maintenance/Views/AddRemindersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/AddRemindersView.swift; sourceTree = "<group>"; };
+		D8783BF92EC4F20000157731 /* mecalens/Maintenance/Views/EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Maintenance/Views/EntryDetailView.swift; sourceTree = "<group>"; };
+		D8A9B2C3D4E5F6A7B8C9D0E1F3 /* mecalens/Community/Views/CommunityMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/CommunityMainView.swift; sourceTree = "<group>"; };
+		DA282D3AD7F0140FBA5E4A669 /* mecalens/Community/Services/UserGarageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Services/UserGarageService.swift; sourceTree = "<group>"; };
+		DDE7BF306FA5E4B19BFF3B644 /* mecalens/Community/Views/DiscussionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/DiscussionDetailView.swift; sourceTree = "<group>"; };
+		DE178F67B6FFC472DB7A9D4CC /* mecalens/Community/Components/PartShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Components/PartShareCard.swift; sourceTree = "<group>"; };
+		E1L2E3C4T5R6I7C8A9L0C1I2R3C4U6 /* mecalens/MechanicalGames/Views/ElectricalCircuitGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Views/ElectricalCircuitGameView.swift; sourceTree = "<group>"; };
+		C1O2U3R4S5E6M7O8D9E0L1S2W3I4F6 /* Course.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Models/Course.swift; sourceTree = "<group>"; };
+		C1O2U3R4S5E6C7O8N9T0E1N2T3S4E5R7 /* CourseContentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Services/CourseContentService.swift; sourceTree = "<group>"; };
+		C1O2U3R4S5E6D7E8T9A0I1L2V3I4E5W7 /* CourseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Views/CourseDetailView.swift; sourceTree = "<group>"; };
+		E1N2G3A4S5S6E7M8B9L0Y1V2I3E5 /* mecalens/MechanicalGames/Views/EngineAssemblyGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Views/EngineAssemblyGameView.swift; sourceTree = "<group>"; };
+		E1N2G3I4N5E6A7S8S9E0M1B2L3Y5 /* mecalens/MechanicalGames/Models/EnginePart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Models/EnginePart.swift; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7A8B9C0D1E2F4 /* mecalens/Community/Views/CommunityFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/CommunityFeedView.swift; sourceTree = "<group>"; };
+		F1A2U3L4T5D6I7A8G9N0O1S2I3S5 /* mecalens/MechanicalGames/Views/FaultDiagnosisGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Views/FaultDiagnosisGameView.swift; sourceTree = "<group>"; };
+		F1A2U3L4T5S6C7E8N9A0R1I2O3S5 /* mecalens/MechanicalGames/Models/FaultScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Models/FaultScenario.swift; sourceTree = "<group>"; };
+		F2B3C4D5E6F7A8B9C0D1E2F3A5 /* mecalens/Community/Views/CreatePostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Views/CreatePostView.swift; sourceTree = "<group>"; };
+		F3C4D5E6F7A8B9C0D1E2F3A4B6 /* mecalens/Community/Components/PostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Community/Components/PostCard.swift; sourceTree = "<group>"; };
+		G1A2M3E4A5I6S7E8R9V0I1C2E4 /* mecalens/MechanicalGames/Services/GameAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Services/GameAIService.swift; sourceTree = "<group>"; };
+		G1A2M3E4S5T6W7O8D9V0I1E2W4 /* Games2DView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Games2DView.swift; sourceTree = "<group>"; };
+		M1E2C3H4A5D6V7E8N9T0U1R2E3V5 /* MechanicalAdventureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicalAdventureView.swift; sourceTree = "<group>"; };
+		M1E2C3H4A5L6A7B8O9R0A1T2O3R5 /* MechanicalLaboratoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicalLaboratoryView.swift; sourceTree = "<group>"; };
+		C1O2M3P4R5E6S7S8I9O0N1C2A3L4C6 /* CompressionCalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Laboratory/Views/CompressionCalculatorView.swift; sourceTree = "<group>"; };
+		P1E2R3F4O5R6M7A8N9C0E1A2N3A4L5Y7 /* PerformanceAnalyzerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Laboratory/Views/PerformanceAnalyzerView.swift; sourceTree = "<group>"; };
+		F1U2E3L4C5O6N7S8U9M0P1T2I3O4N5C6A7 /* FuelConsumptionCalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/Laboratory/Views/FuelConsumptionCalculatorView.swift; sourceTree = "<group>"; };
+		M1E2C3H4A5N6I7C8A9L0Q1U2I3Z5 /* mecalens/MechanicalGames/Views/MechanicalQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Views/MechanicalQuizView.swift; sourceTree = "<group>"; };
+		M1S2Y3S4T5E6M7E8C9A0N1I2C4 /* MechanicalSystemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicalSystemView.swift; sourceTree = "<group>"; };
+		Q1U2I3Z4Q5U6E7S8T9I0O1N2S3W5 /* mecalens/MechanicalGames/Models/QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mecalens/MechanicalGames/Models/QuizQuestion.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -576,6 +546,7 @@
 		425DD8FC2EDCEEF0006BCC41 /* Filtre haute pression (injection directe) */ = {
 			isa = PBXGroup;
 			children = (
+				425DD9152EDCEEF0006BCC41 /* filtre a huile */,
 				425DD8FA2EDCEEF0006BCC41 /* téléchargement.jpeg */,
 				425DD8FB2EDCEEF0006BCC41 /* téléchargement (2).jpeg */,
 			);
@@ -669,7 +640,6 @@
 			children = (
 				425DD8EF2EDCEEF0006BCC41 /* filtre a air */,
 				425DD9052EDCEEF0006BCC41 /* filtre a carburant */,
-				425DD9152EDCEEF0006BCC41 /* filtre a huile */,
 			);
 			path = filtres;
 			sourceTree = "<group>";
@@ -1254,6 +1224,8 @@
 			isa = PBXGroup;
 			children = (
 				D8311C192ED4849100DADB7C /* NotificationStore.swift */,
+				D8783BC32EC4F05000157731 /* RecentPartsStore.swift */,
+				D8783BC72EC4F07000157731 /* FavoritesStore.swift */,
 			);
 			path = Stores;
 			sourceTree = "<group>";
@@ -1262,6 +1234,7 @@
 			isa = PBXGroup;
 			children = (
 				D8311C1C2ED484C500DADB7C /* NewsService.swift */,
+				D8311C252ED4854F00DADB7C /* YOLOService.swift */,
 				D8783BAA2EC4EF7000157731 /* GlobalSearchService.swift */,
 				D8783BB12EC4EFC000157731 /* AIRecommendationService.swift */,
 				D8783BB52EC4EFE000157731 /* LibraryService.swift */,
@@ -1269,11 +1242,75 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		D839B1D72F0C36D70086CDA1 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				D8783BC92EC4F08000157731 /* mecalens/Maintenance/Models/Vehicle.swift */,
+				D8783BCB2EC4F09000157731 /* mecalens/Maintenance/Models/MaintenancePlan.swift */,
+				D8783BF32EC4F1D000157731 /* mecalens/Maintenance/Models/MaintenanceEntry.swift */,
+				R1E2M3I4N5D6E7R8S9W0I1F2T3S4W5I6F7T9 /* mecalens/Maintenance/Models/Reminder.swift */,
+				D8783BCD2EC4F0A000157731 /* mecalens/Maintenance/Services/MaintenanceEngine.swift */,
+				D8783BCF2EC4F0B000157731 /* mecalens/Maintenance/Services/NotificationManager.swift */,
+				D8783BD12EC4F0C000157731 /* mecalens/Maintenance/Services/PDFExporter.swift */,
+				D8783BD32EC4F0D000157731 /* mecalens/Maintenance/Services/MaintenancePersistence.swift */,
+				D8783BF52EC4F1E000157731 /* mecalens/Maintenance/Services/MaintenanceAssistantService.swift */,
+				D8783BD52EC4F0E000157731 /* mecalens/Maintenance/ViewModels/MaintenanceViewModel.swift */,
+				D8783BD72EC4F0F000157731 /* mecalens/Maintenance/Views/MaintenanceHomeView.swift */,
+				D8783BD92EC4F10000157731 /* mecalens/Maintenance/Views/AddVehicleView.swift */,
+				D8783BDB2EC4F11000157731 /* mecalens/Maintenance/Views/VehicleDetailView.swift */,
+				A1D2D3R4E5M6I7N8D9E0R1S2V3I4E5W7 /* mecalens/Maintenance/Views/AddRemindersView.swift */,
+				D8783BF72EC4F1F000157731 /* mecalens/Maintenance/Views/AddEntryView.swift */,
+				D8783BF92EC4F20000157731 /* mecalens/Maintenance/Views/EntryDetailView.swift */,
+				D8783BDD2EC4F12000157731 /* mecalens/Maintenance/Views/TaskDetailView.swift */,
+				D8783BDF2EC4F13000157731 /* mecalens/Maintenance/Views/MaintenanceHistoryView.swift */,
+				D8783BE12EC4F14000157731 /* mecalens/Maintenance/Mocks/MockDataProvider.swift */,
+				D8783BE32EC4F15000157731 /* mecalens/FaultSimulator/Models/Fault.swift */,
+				D8783BE52EC4F16000157731 /* mecalens/FaultSimulator/Services/FaultEngine.swift */,
+				D8783BE72EC4F17000157731 /* mecalens/FaultSimulator/Services/FaultPersistence.swift */,
+				D8783BE92EC4F18000157731 /* mecalens/FaultSimulator/ViewModels/FaultSimulatorViewModel.swift */,
+				D8783BEB2EC4F19000157731 /* mecalens/FaultSimulator/Views/FaultSimulatorView.swift */,
+				D8783BED2EC4F1A000157731 /* mecalens/FaultSimulator/Views/FaultContextView.swift */,
+				D8783BEF2EC4F1B000157731 /* mecalens/FaultSimulator/Views/DiagnosisDetailView.swift */,
+				D8783BF12EC4F1C000157731 /* mecalens/FaultSimulator/Components/MiniAnimationView.swift */,
+				D316D6FC84ED04CFE91F8CD6E /* mecalens/Community/Models/Discussion.swift */,
+				D7512F50A47F640EA888C436D /* mecalens/Community/Models/UserGarage.swift */,
+				D6EE9931AA6384D78843B0F39 /* mecalens/Community/Services/CommunityAssistantService.swift */,
+				D666D6FEFD3C3435A930EC6D4 /* mecalens/Community/Services/DiscussionService.swift */,
+				D0D5E8496277F4D93BE810108 /* mecalens/Community/Services/DiscussionPersistence.swift */,
+				DA282D3AD7F0140FBA5E4A669 /* mecalens/Community/Services/UserGarageService.swift */,
+				D59CE29BAF6CE49DF85BE4E5F /* mecalens/Community/Views/PartDiscussionView.swift */,
+				D2590DFD59CA64CA1B16D5644 /* mecalens/Community/Views/CreateQuestionView.swift */,
+				DDE7BF306FA5E4B19BFF3B644 /* mecalens/Community/Views/DiscussionDetailView.swift */,
+				D3736C78F0FAD42EBAB256F73 /* mecalens/Community/Views/UserGarageView.swift */,
+				D8A9B2C3D4E5F6A7B8C9D0E1F3 /* mecalens/Community/Views/CommunityMainView.swift */,
+				F1A2B3C4D5E6F7A8B9C0D1E2F4 /* mecalens/Community/Views/CommunityFeedView.swift */,
+				F2B3C4D5E6F7A8B9C0D1E2F3A5 /* mecalens/Community/Views/CreatePostView.swift */,
+				DE178F67B6FFC472DB7A9D4CC /* mecalens/Community/Components/PartShareCard.swift */,
+				F3C4D5E6F7A8B9C0D1E2F3A4B6 /* mecalens/Community/Components/PostCard.swift */,
+				E1N2G3I4N5E6A7S8S9E0M1B2L3Y5 /* mecalens/MechanicalGames/Models/EnginePart.swift */,
+				G1A2M3E4A5I6S7E8R9V0I1C2E4 /* mecalens/MechanicalGames/Services/GameAIService.swift */,
+				E1N2G3A4S5S6E7M8B9L0Y1V2I3E5 /* mecalens/MechanicalGames/Views/EngineAssemblyGameView.swift */,
+				Q1U2I3Z4Q5U6E7S8T9I0O1N2S3W5 /* mecalens/MechanicalGames/Models/QuizQuestion.swift */,
+				M1E2C3H4A5N6I7C8A9L0Q1U2I3Z5 /* mecalens/MechanicalGames/Views/MechanicalQuizView.swift */,
+				F1A2U3L4T5S6C7E8N9A0R1I2O3S5 /* mecalens/MechanicalGames/Models/FaultScenario.swift */,
+				F1A2U3L4T5D6I7A8G9N0O1S2I3S5 /* mecalens/MechanicalGames/Views/FaultDiagnosisGameView.swift */,
+				E1L2E3C4T5R6I7C8A9L0C1I2R3C4U6 /* mecalens/MechanicalGames/Views/ElectricalCircuitGameView.swift */,
+				C1O2U3R4S5E6M7O8D9E0L1S2W3I4F6 /* mecalens/MechanicalGames/Models/Course.swift */,
+				C1O2U3R4S5E6C7O8N9T0E1N2T3S4E5R7 /* mecalens/MechanicalGames/Services/CourseContentService.swift */,
+				C1O2U3R4S5E6D7E8T9A0I1L2V3I4E5W7 /* mecalens/MechanicalGames/Views/CourseDetailView.swift */,
+				C1O2M3P4R5E6S7S8I9O0N1C2A3L4C6 /* mecalens/Laboratory/Views/CompressionCalculatorView.swift */,
+				P1E2R3F4O5R6M7A8N9C0E1A2N3A4L5Y7 /* mecalens/Laboratory/Views/PerformanceAnalyzerView.swift */,
+				F1U2E3L4C5O6N7S8U9M0P1T2I3O4N5C6A7 /* mecalens/Laboratory/Views/FuelConsumptionCalculatorView.swift */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		D8783B4F2EC4E85F00157731 = {
 			isa = PBXGroup;
 			children = (
 				D8783B5A2EC4E85F00157731 /* mecaLens */,
 				D8783B592EC4E85F00157731 /* Products */,
+				D839B1D72F0C36D70086CDA1 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -1290,7 +1327,6 @@
 			children = (
 				D8311C1B2ED484A100DADB7C /* Services */,
 				D8311C182ED4847B00DADB7C /* Stores */,
-				D8311C152ED4804A00DADB7C /* carParts */,
 				D8783B6F2EC4EB1500157731 /* Model */,
 				D8783B6E2EC4EB0900157731 /* ViewModel */,
 				D8783BAD2EC4EF9000157731 /* Views */,
@@ -1322,6 +1358,7 @@
 				D8783BA82EC4EF6000157731 /* NotificationPopoverView.swift */,
 				D8783B7B2EC4EE0B00157731 /* UserDataModel.xcdatamodeld */,
 				D8783B5F2EC4E86000157731 /* Assets.xcassets */,
+				D8311C152ED4804A00DADB7C /* carParts */,
 				D8783B662EC4E86000157731 /* mecaLens1.xcdatamodeld */,
 				D8783B612EC4E86000157731 /* Preview Content */,
 			);
@@ -1360,6 +1397,19 @@
 				D8783BAC2EC4EF8000157731 /* SearchResultsView.swift */,
 				D8783BAF2EC4EFA000157731 /* FilteredPartsView.swift */,
 				D8783BB32EC4EFD000157731 /* AIEducationalSheetView.swift */,
+				D8783BB72EC4EFF000157731 /* MapsMainView.swift */,
+				D8783BB92EC4F00000157731 /* SOSView.swift */,
+				D8783BBB2EC4F01000157731 /* MechanicsView.swift */,
+				D8783BBD2EC4F02000157731 /* MechanicsCallListView.swift */,
+				D8783BBF2EC4F03000157731 /* MechanicsMapView.swift */,
+				D8783BC12EC4F04000157731 /* StationsMapView.swift */,
+				D8783BC52EC4F06000157731 /* AddContentView.swift */,
+				A1B2C3D4E5F6A7B8C9D0E1F2A4 /* AddPartView.swift */,
+				C1A2T3E4G5O6R7Y8S9E0L1E2C3T4I5O6N7V8I9E0W2 /* CategorySelectionView.swift */,
+				M1S2Y3S4T5E6M7E8C9A0N1I2C4 /* MechanicalSystemView.swift */,
+				G1A2M3E4S5T6W7O8D9V0I1E2W4 /* Games2DView.swift */,
+				M1E2C3H4A5D6V7E8N9T0U1R2E3V5 /* MechanicalAdventureView.swift */,
+				M1E2C3H4A5L6A7B8O9R0A1T2O3R5 /* MechanicalLaboratoryView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1451,6 +1501,7 @@
 				D8783B912EC4EEB000157731 /* MenuViews.swift in Sources */,
 				D8783B932EC4EEC000157731 /* ChatbotView.swift in Sources */,
 				D8311C1D2ED484C500DADB7C /* NewsService.swift in Sources */,
+				D8311C242ED4854F00DADB7C /* YOLOService.swift in Sources */,
 				D8783B952EC4EED000157731 /* AllPartsView.swift in Sources */,
 				D8783B972EC4EEE000157731 /* AllQuizzesView.swift in Sources */,
 				D8783B992EC4EEF000157731 /* QuizService.swift in Sources */,
@@ -1474,6 +1525,76 @@
 				D8783BB02EC4EFC000157731 /* AIRecommendationService.swift in Sources */,
 				D8783BB22EC4EFD000157731 /* AIEducationalSheetView.swift in Sources */,
 				D8783BB42EC4EFE000157731 /* LibraryService.swift in Sources */,
+				D8783BB62EC4EFF000157731 /* MapsMainView.swift in Sources */,
+				D8783BB82EC4F00000157731 /* SOSView.swift in Sources */,
+				D8783BBA2EC4F01000157731 /* MechanicsView.swift in Sources */,
+				D8783BBC2EC4F02000157731 /* MechanicsCallListView.swift in Sources */,
+				D8783BBE2EC4F03000157731 /* MechanicsMapView.swift in Sources */,
+				D8783BC02EC4F04000157731 /* StationsMapView.swift in Sources */,
+				D8783BC22EC4F05000157731 /* RecentPartsStore.swift in Sources */,
+				D8783BC42EC4F06000157731 /* AddContentView.swift in Sources */,
+				A1B2C3D4E5F6A7B8C9D0E1F2A3 /* AddPartView.swift in Sources */,
+				C1A2T3E4G5O6R7Y8S9E0L1E2C3T4I5O6N7V8I9E0W1 /* CategorySelectionView.swift in Sources */,
+				M1S2Y3S4T5E6M7E8C9A0N1I2C3 /* MechanicalSystemView.swift in Sources */,
+				G1A2M3E4S5T6W7O8D9V0I1E2W3 /* Games2DView.swift in Sources */,
+				M1E2C3H4A5D6V7E8N9T0U1R2E3V4 /* MechanicalAdventureView.swift in Sources */,
+				M1E2C3H4A5L6A7B8O9R0A1T2O3R4 /* MechanicalLaboratoryView.swift in Sources */,
+				C1O2M3P4R5E6S7S8I9O0N1C2A3L4C5 /* CompressionCalculatorView.swift in Sources */,
+				P1E2R3F4O5R6M7A8N9C0E1A2N3A4L5Y6 /* PerformanceAnalyzerView.swift in Sources */,
+				F1U2E3L4C5O6N7S8U9M0P1T2I3O4N5C6 /* FuelConsumptionCalculatorView.swift in Sources */,
+				E1N2G3I4N5E6A7S8S9E0M1B2L3Y4 /* mecalens/MechanicalGames/Models/EnginePart.swift in Sources */,
+				G1A2M3E4A5I6S7E8R9V0I1C2E3 /* mecalens/MechanicalGames/Services/GameAIService.swift in Sources */,
+				E1N2G3A4S5S6E7M8B9L0Y1V2I3E4 /* mecalens/MechanicalGames/Views/EngineAssemblyGameView.swift in Sources */,
+				Q1U2I3Z4Q5U6E7S8T9I0O1N2S3W4 /* mecalens/MechanicalGames/Models/QuizQuestion.swift in Sources */,
+				M1E2C3H4A5N6I7C8A9L0Q1U2I3Z4 /* mecalens/MechanicalGames/Views/MechanicalQuizView.swift in Sources */,
+				F1A2U3L4T5S6C7E8N9A0R1I2O3S4 /* mecalens/MechanicalGames/Models/FaultScenario.swift in Sources */,
+				F1A2U3L4T5D6I7A8G9N0O1S2I3S4 /* mecalens/MechanicalGames/Views/FaultDiagnosisGameView.swift in Sources */,
+				E1L2E3C4T5R6I7C8A9L0C1I2R3C4U5 /* mecalens/MechanicalGames/Views/ElectricalCircuitGameView.swift in Sources */,
+				C1O2U3R4S5E6M7O8D9E0L1S2W3I4F5 /* Course.swift in Sources */,
+				C1O2U3R4S5E6C7O8N9T0E1N2T3S4E5R6V /* CourseContentService.swift in Sources */,
+				C1O2U3R4S5E6D7E8T9A0I1L2V3I4E5W6 /* CourseDetailView.swift in Sources */,
+				D8783BC62EC4F07000157731 /* FavoritesStore.swift in Sources */,
+				D316D6FC84ED04CFE91F8CD6D /* mecalens/Community/Models/Discussion.swift in Sources */,
+				D7512F50A47F640EA888C436C /* mecalens/Community/Models/UserGarage.swift in Sources */,
+				D6EE9931AA6384D78843B0F38 /* mecalens/Community/Services/CommunityAssistantService.swift in Sources */,
+				D666D6FEFD3C3435A930EC6D3 /* mecalens/Community/Services/DiscussionService.swift in Sources */,
+				D0D5E8496277F4D93BE810107 /* mecalens/Community/Services/DiscussionPersistence.swift in Sources */,
+				DA282D3AD7F0140FBA5E4A668 /* mecalens/Community/Services/UserGarageService.swift in Sources */,
+				D59CE29BAF6CE49DF85BE4E5E /* mecalens/Community/Views/PartDiscussionView.swift in Sources */,
+				D2590DFD59CA64CA1B16D5643 /* mecalens/Community/Views/CreateQuestionView.swift in Sources */,
+				DDE7BF306FA5E4B19BFF3B643 /* mecalens/Community/Views/DiscussionDetailView.swift in Sources */,
+				D3736C78F0FAD42EBAB256F72 /* mecalens/Community/Views/UserGarageView.swift in Sources */,
+				D8A9B2C3D4E5F6A7B8C9D0E1F2 /* mecalens/Community/Views/CommunityMainView.swift in Sources */,
+				F1A2B3C4D5E6F7A8B9C0D1E2F3 /* mecalens/Community/Views/CommunityFeedView.swift in Sources */,
+				F2B3C4D5E6F7A8B9C0D1E2F3A4 /* mecalens/Community/Views/CreatePostView.swift in Sources */,
+				DE178F67B6FFC472DB7A9D4CB /* mecalens/Community/Components/PartShareCard.swift in Sources */,
+				F3C4D5E6F7A8B9C0D1E2F3A4B5 /* mecalens/Community/Components/PostCard.swift in Sources */,
+				D8783BC82EC4F08000157731 /* mecalens/Maintenance/Models/Vehicle.swift in Sources */,
+				D8783BCA2EC4F09000157731 /* mecalens/Maintenance/Models/MaintenancePlan.swift in Sources */,
+				D8783BF22EC4F1D000157731 /* mecalens/Maintenance/Models/MaintenanceEntry.swift in Sources */,
+				R1E2M3I4N5D6E7R8S9W0I1F2T3S4W5I6F7T8 /* mecalens/Maintenance/Models/Reminder.swift in Sources */,
+				D8783BCC2EC4F0A000157731 /* mecalens/Maintenance/Services/MaintenanceEngine.swift in Sources */,
+				D8783BCE2EC4F0B000157731 /* mecalens/Maintenance/Services/NotificationManager.swift in Sources */,
+				D8783BD02EC4F0C000157731 /* mecalens/Maintenance/Services/PDFExporter.swift in Sources */,
+				D8783BD22EC4F0D000157731 /* mecalens/Maintenance/Services/MaintenancePersistence.swift in Sources */,
+				D8783BF42EC4F1E000157731 /* mecalens/Maintenance/Services/MaintenanceAssistantService.swift in Sources */,
+				D8783BD42EC4F0E000157731 /* mecalens/Maintenance/ViewModels/MaintenanceViewModel.swift in Sources */,
+				D8783BD62EC4F0F000157731 /* mecalens/Maintenance/Views/MaintenanceHomeView.swift in Sources */,
+				D8783BD82EC4F10000157731 /* mecalens/Maintenance/Views/AddVehicleView.swift in Sources */,
+				D8783BDA2EC4F11000157731 /* mecalens/Maintenance/Views/VehicleDetailView.swift in Sources */,
+				D8783BF62EC4F1F000157731 /* mecalens/Maintenance/Views/AddEntryView.swift in Sources */,
+				A1D2D3R4E5M6I7N8D9E0R1S2V3I4E5W6 /* mecalens/Maintenance/Views/AddRemindersView.swift in Sources */,
+				D8783BF82EC4F20000157731 /* mecalens/Maintenance/Views/EntryDetailView.swift in Sources */,
+				D8783BDE2EC4F13000157731 /* mecalens/Maintenance/Views/MaintenanceHistoryView.swift in Sources */,
+				D8783BE02EC4F14000157731 /* mecalens/Maintenance/Mocks/MockDataProvider.swift in Sources */,
+				D8783BE22EC4F15000157731 /* mecalens/FaultSimulator/Models/Fault.swift in Sources */,
+				D8783BE42EC4F16000157731 /* mecalens/FaultSimulator/Services/FaultEngine.swift in Sources */,
+				D8783BE62EC4F17000157731 /* mecalens/FaultSimulator/Services/FaultPersistence.swift in Sources */,
+				D8783BE82EC4F18000157731 /* mecalens/FaultSimulator/ViewModels/FaultSimulatorViewModel.swift in Sources */,
+				D8783BEA2EC4F19000157731 /* mecalens/FaultSimulator/Views/FaultSimulatorView.swift in Sources */,
+				D8783BEC2EC4F1A000157731 /* mecalens/FaultSimulator/Views/FaultContextView.swift in Sources */,
+				D8783BEE2EC4F1B000157731 /* mecalens/FaultSimulator/Views/DiagnosisDetailView.swift in Sources */,
+				D8783BF02EC4F1C000157731 /* mecalens/FaultSimulator/Components/MiniAnimationView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1604,13 +1725,22 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"mecaLens/Preview Content\"";
+				DEVELOPMENT_TEAM = 5V222JS6SG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_DEEPSEEK_API_KEY = "sk-140088857a154acf916f538be7e7aeee";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MecaLens a besoin d'accéder à votre caméra pour scanner des pièces mécaniques.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "MecaLens a besoin de votre localisation pour vous montrer les mécaniciens et stations proches de vous.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MecaLens a besoin de votre localisation pour vous montrer les mécaniciens et stations proches de vous.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MecaLens a besoin d'accéder à votre micro pour la reconnaissance vocale et l'assistant vocal.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MecaLens a besoin d'accéder à votre galerie photo pour sélectionner des images à analyser.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "MecaLens a besoin d'accéder à la reconnaissance vocale pour transcrire vos questions sur les véhicules.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1634,13 +1764,22 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"mecaLens/Preview Content\"";
+				DEVELOPMENT_TEAM = 5V222JS6SG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_DEEPSEEK_API_KEY = "sk-140088857a154acf916f538be7e7aeee";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MecaLens a besoin d'accéder à votre caméra pour scanner des pièces mécaniques.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "MecaLens a besoin de votre localisation pour vous montrer les mécaniciens et stations proches de vous.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MecaLens a besoin de votre localisation pour vous montrer les mécaniciens et stations proches de vous.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MecaLens a besoin d'accéder à votre micro pour la reconnaissance vocale et l'assistant vocal.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MecaLens a besoin d'accéder à votre galerie photo pour sélectionner des images à analyser.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "MecaLens a besoin d'accéder à la reconnaissance vocale pour transcrire vos questions sur les véhicules.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

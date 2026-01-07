@@ -1,0 +1,24 @@
+# Xcode
+DerivedData/
+.build/
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store
+
+# Editors
+*.swp
+
+# CocoaPods
+Pods/
+Podfile.lock
+DerivedData/
+.build/
+*.xcuserstate
+*.xcuserdata
+*.swp
+.DS_Store
+Pods/
+Podfile.lock
+

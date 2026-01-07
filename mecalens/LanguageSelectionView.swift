@@ -10,7 +10,7 @@ import SwiftUI
 struct LanguageSelectionView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var theme: ThemeManager
-    @ObservedObject private var languageManager = LanguageManager.shared
+    @EnvironmentObject var languageManager: LanguageManager
     @State private var selectedLanguage: AppLanguage
     
     init() {
@@ -69,6 +69,9 @@ struct LanguageSelectionView: View {
                     .foregroundColor(theme.textPrimary)
                 }
             }
+        }
+        .onAppear {
+            selectedLanguage = languageManager.currentLanguage
         }
     }
 }

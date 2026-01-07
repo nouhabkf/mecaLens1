@@ -81,6 +81,7 @@ struct QuizView: View {
     @State private var showResult = false
     @State private var isLoading = true
     @State private var answeredQuestions: Set<Int> = []
+    @State private var selectedDifficulty: QuizDifficulty = .medium
     private let quizService = QuizService.shared
     
     var body: some View {
@@ -186,13 +187,31 @@ struct QuizView: View {
                                                 }
                                                 answeredQuestions.insert(currentQuestionIndex)
                                                 
-                                                // Auto advance after 1 second
-                                                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                                                // Auto advance after 2.5 seconds pour laisser le temps de lire l'explication
+                                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                                                     nextQuestion()
                                                 }
                                             }
                                         } label: {
-                                            HStack {
+                                            HStack(spacing: 15) {
+                                                // Lettre de l'option (A, B, C, D)
+                                                ZStack {
+                                                    Circle()
+                                                        .fill(
+                                                            selectedAnswer == index ?
+                                                            (index == question.correctAnswer ? theme.successColor : theme.errorColor) :
+                                                            theme.surfaceColor
+                                                        )
+                                                        .frame(width: 40, height: 40)
+                                                    
+                                                    Text(String(Character(UnicodeScalar(65 + index)!)))
+                                                        .font(.system(size: 18, weight: .bold))
+                                                        .foregroundColor(
+                                                            selectedAnswer == index ? .white :
+                                                            theme.textPrimary
+                                                        )
+                                                }
+                                                
                                                 Text(question.options[index])
                                                     .font(.system(size: 16, weight: .medium))
                                                     .foregroundColor(theme.textPrimary)
@@ -206,35 +225,93 @@ struct QuizView: View {
                                                         .font(.system(size: 24))
                                                 }
                                             }
-                                            .padding(20)
+                                            .padding(18)
                                             .background(
                                                 selectedAnswer == index ?
-                                                (index == question.correctAnswer ? theme.successColor.opacity(0.2) : theme.errorColor.opacity(0.2)) :
+                                                (index == question.correctAnswer ? theme.successColor.opacity(0.15) : theme.errorColor.opacity(0.15)) :
                                                 theme.surfaceColor
                                             )
-                                            .cornerRadius(12)
+                                            .cornerRadius(15)
                                             .overlay(
-                                                RoundedRectangle(cornerRadius: 12)
+                                                RoundedRectangle(cornerRadius: 15)
                                                     .stroke(
                                                         selectedAnswer == index ?
                                                         (index == question.correctAnswer ? theme.successColor : theme.errorColor) :
                                                         theme.borderColor,
-                                                        lineWidth: selectedAnswer == index ? 2 : 1
+                                                        lineWidth: selectedAnswer == index ? 2.5 : 1
                                                     )
+                                            )
+                                            .shadow(
+                                                color: selectedAnswer == index ?
+                                                (index == question.correctAnswer ? theme.successColor.opacity(0.3) : theme.errorColor.opacity(0.3)) :
+                                                theme.shadowColor,
+                                                radius: selectedAnswer == index ? 8 : 4,
+                                                x: 0,
+                                                y: selectedAnswer == index ? 4 : 2
                                             )
                                         }
                                         .disabled(answeredQuestions.contains(currentQuestionIndex))
                                         .buttonStyle(PlainButtonStyle())
+                                        
+                                        // Afficher la bonne réponse si l'utilisateur a choisi une mauvaise réponse
+                                        if let selected = selectedAnswer,
+                                           selected != question.correctAnswer,
+                                           index == question.correctAnswer,
+                                           answeredQuestions.contains(currentQuestionIndex) {
+                                            HStack(spacing: 8) {
+                                                Image(systemName: "checkmark.circle.fill")
+                                                    .foregroundColor(theme.successColor)
+                                                    .font(.system(size: 16))
+                                                
+                                                Text("Bonne réponse")
+                                                    .font(.system(size: 14, weight: .semibold))
+                                                    .foregroundColor(theme.successColor)
+                                            }
+                                            .padding(.leading, 58)
+                                            .padding(.top, -10)
+                                        }
                                     }
                                 }
                                 .padding(.horizontal, 20)
+                                
+                                // Explication professionnelle
+                                if let selected = selectedAnswer, answeredQuestions.contains(currentQuestionIndex) {
+                                    VStack(alignment: .leading, spacing: 12) {
+                                        HStack(spacing: 10) {
+                                            Image(systemName: "lightbulb.fill")
+                                                .font(.system(size: 20))
+                                                .foregroundColor(theme.primaryColor)
+                                            
+                                            Text("Explication")
+                                                .font(.system(size: 18, weight: .bold))
+                                                .foregroundColor(theme.textPrimary)
+                                        }
+                                        
+                                        Text(question.explanation ?? "Explication détaillée de la réponse.")
+                                            .font(.system(size: 15))
+                                            .foregroundColor(theme.textSecondary)
+                                            .lineSpacing(4)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    .padding(20)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(theme.cardColor)
+                                    .cornerRadius(15)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 15)
+                                            .stroke(theme.primaryColor.opacity(0.3), lineWidth: 1)
+                                    )
+                                    .shadow(color: theme.shadowColor, radius: 8, x: 0, y: 4)
+                                    .padding(.horizontal, 20)
+                                    .padding(.top, 10)
+                                }
                                 
                                 // Next Button
                                 if answeredQuestions.contains(currentQuestionIndex) {
                                     Button {
                                         nextQuestion()
                                     } label: {
-                                        HStack {
+                                        HStack(spacing: 10) {
                                             Text(currentQuestionIndex < quiz.questions.count - 1 ? "Question suivante" : "Voir les résultats")
                                                 .font(.system(size: 18, weight: .bold))
                                                 .foregroundColor(.white)
@@ -250,7 +327,7 @@ struct QuizView: View {
                                         .shadow(color: theme.shadowColor, radius: 10, x: 0, y: 5)
                                     }
                                     .padding(.horizontal, 20)
-                                    .padding(.top, 10)
+                                    .padding(.top, 15)
                                 }
                             }
                         }
@@ -311,7 +388,7 @@ struct QuizView: View {
     private func loadQuiz() async {
         isLoading = true
         do {
-            let data = try await quizService.generateQuiz(for: quizTopic, numberOfQuestions: numberOfQuestions)
+            let data = try await quizService.generateQuiz(for: quizTopic, numberOfQuestions: numberOfQuestions, difficulty: selectedDifficulty)
             await MainActor.run {
                 quizData = data
                 isLoading = false
@@ -367,18 +444,55 @@ struct QuizResultView: View {
                 }
                 
                 // Score
-                VStack(spacing: 10) {
+                VStack(spacing: 15) {
                     Text("\(score)/\(totalQuestions)")
-                        .font(.system(size: 48, weight: .bold))
+                        .font(.system(size: 56, weight: .bold))
                         .foregroundColor(theme.textPrimary)
                     
-                    Text("\(percentage)%")
-                        .font(.system(size: 32, weight: .semibold))
-                        .foregroundColor(theme.primaryColor)
+                    // Barre de progression circulaire
+                    ZStack {
+                        Circle()
+                            .stroke(theme.surfaceColor.opacity(0.3), lineWidth: 12)
+                            .frame(width: 120, height: 120)
+                        
+                        Circle()
+                            .trim(from: 0, to: CGFloat(percentage) / 100)
+                            .stroke(
+                                percentage >= 70 ? theme.successColor :
+                                percentage >= 50 ? theme.primaryColor :
+                                theme.warningColor,
+                                style: StrokeStyle(lineWidth: 12, lineCap: .round)
+                            )
+                            .frame(width: 120, height: 120)
+                            .rotationEffect(.degrees(-90))
+                            .animation(.spring(response: 0.8, dampingFraction: 0.7), value: percentage)
+                        
+                        Text("\(percentage)%")
+                            .font(.system(size: 32, weight: .bold))
+                            .foregroundColor(
+                                percentage >= 70 ? theme.successColor :
+                                percentage >= 50 ? theme.primaryColor :
+                                theme.warningColor
+                            )
+                    }
                     
-                    Text(percentage >= 70 ? "Excellent !" : percentage >= 50 ? "Bien joué !" : "Continuez à apprendre !")
-                        .font(.system(size: 20, weight: .medium))
-                        .foregroundColor(theme.textSecondary)
+                    // Message personnalisé
+                    VStack(spacing: 8) {
+                        Text(percentage >= 90 ? "Performance exceptionnelle ! 🏆" :
+                             percentage >= 70 ? "Excellent travail ! ⭐" :
+                             percentage >= 50 ? "Bien joué ! 👍" :
+                             "Continuez à apprendre ! 📚")
+                            .font(.system(size: 22, weight: .bold))
+                            .foregroundColor(theme.textPrimary)
+                        
+                        Text(percentage >= 70 ? "Vous maîtrisez bien ce sujet." :
+                             percentage >= 50 ? "Vous progressez, continuez !" :
+                             "Révisez les concepts et réessayez.")
+                            .font(.system(size: 16))
+                            .foregroundColor(theme.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(.top, 10)
                 }
                 
                 // Message

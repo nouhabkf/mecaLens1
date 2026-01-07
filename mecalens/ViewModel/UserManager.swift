@@ -35,6 +35,10 @@ class UserManager: ObservableObject {
                 fullName: fullName.isEmpty ? email : fullName
             )
             await MainActor.run {
+                // Sauvegarder le nom complet si fourni
+                if !fullName.isEmpty {
+                    updateFullName(fullName)
+                }
                 isLoading = false
             }
             print("✅ Inscription réussie: \(email)")
@@ -64,25 +68,44 @@ class UserManager: ObservableObject {
         }
         
         do {
+            print("🔐 UserManager: Attempting login for \(email)")
             try await authService.login(email: email, password: password)
+            
+            // Wait a moment to ensure state is set
+            try? await Task.sleep(nanoseconds: 50_000_000) // 0.05 seconds
+            
             await MainActor.run {
+                // Verify authentication was successful
+                guard authService.isAuthenticated else {
+                    print("⚠️ UserManager: Login completed but isAuthenticated is still false")
+                    isLoading = false
+                    errorMessage = "Erreur: État d'authentification non mis à jour"
+                    return
+                }
+                
+                // Sauvegarder le nom complet si disponible depuis currentUser
+                if let fullName = authService.currentUser?.fullName, !fullName.isEmpty {
+                    updateFullName(fullName)
+                }
                 isLoading = false
+                errorMessage = nil
             }
-            print("✅ Connexion réussie: \(email)")
-            return true
+            
+            print("✅ UserManager: Connexion réussie pour \(email), isAuthenticated = \(authService.isAuthenticated)")
+            return authService.isAuthenticated
         } catch let error as APIError {
             await MainActor.run {
                 isLoading = false
                 errorMessage = error.message
             }
-            print("❌ Erreur de connexion: \(error.message)")
+            print("❌ UserManager: Erreur API - \(error.message)")
             return false
         } catch {
             await MainActor.run {
                 isLoading = false
                 errorMessage = error.localizedDescription
             }
-            print("❌ Erreur inconnue: \(error.localizedDescription)")
+            print("❌ UserManager: Erreur inconnue - \(error.localizedDescription)")
             return false
         }
     }
@@ -120,11 +143,13 @@ class UserManager: ObservableObject {
     
     // Vérifier si l'utilisateur est connecté
     var isAuthenticated: Bool {
+        // Access must be on main thread (SwiftUI views already are)
         return authService.isAuthenticated
     }
     
     // Obtenir l'utilisateur actuel
-    var currentUser: LoginResponse.UserData? {
+    var currentUser: AppUser? {
+        // Access must be on main thread (SwiftUI views already are)
         return authService.currentUser
     }
     

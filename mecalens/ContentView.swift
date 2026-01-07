@@ -24,13 +24,13 @@ struct SplashScreenView: View {
                     Image("Logo")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 220, height: 220)
+                        .frame(width: 280, height: 280)
                         .scaleEffect(size)
                         .opacity(opacity)
                         .shadow(color: theme.shadowColor, radius: 25, x: 0, y: 12)
                     
                     // Nom de l'app
-                    Text("MecaLens")
+                    Text("MECAVISION")
                         .font(.system(size: 42, weight: .bold))
                         .foregroundColor(theme.textPrimary)
                         .opacity(opacity)
@@ -60,6 +60,7 @@ struct SplashScreenView: View {
 // MARK: - Content View (Login Screen)
 struct ContentView: View {
     @EnvironmentObject var theme: ThemeManager
+    @EnvironmentObject var languageManager: LanguageManager
     @State private var email = ""
     @State private var password = ""
     @State private var showPassword = false
@@ -67,10 +68,12 @@ struct ContentView: View {
     @State private var showSignUp = false
     @State private var showAlert = false
     @State private var alertMessage = ""
-    @State private var isLoggedIn = false
     @FocusState private var focusedField: Field?
     @StateObject private var userManager = UserManager.shared
     @StateObject private var notifStore = NotificationsStore()
+    @StateObject private var authService = AuthService.shared
+    @State private var forceRefresh = UUID()
+    @State private var showDashboard = false
     
     enum Field {
         case email, password
@@ -78,12 +81,51 @@ struct ContentView: View {
     
     var body: some View {
         Group {
-            if isLoggedIn {
+            // Check both authService state and local showDashboard state
+            if authService.isAuthenticated || showDashboard {
                 DashboardView()
                     .environmentObject(theme)
+                    .environmentObject(languageManager)
                     .environmentObject(notifStore)
+                    .transition(.opacity)
+                    .id(forceRefresh)
             } else {
                 loginView
+                    .transition(.opacity)
+                    .id(forceRefresh)
+            }
+        }
+        .onReceive(authService.$isAuthenticated) { isAuthenticated in
+            print("🔄 ContentView: onReceive - isAuthenticated = \(isAuthenticated)")
+            Task { @MainActor in
+                if isAuthenticated {
+                    showDashboard = true
+                    forceRefresh = UUID()
+                    print("🔄 ContentView: showDashboard = true, forceRefresh triggered")
+                } else {
+                    showDashboard = false
+                }
+            }
+        }
+        .onChange(of: authService.isAuthenticated) { oldValue, newValue in
+            print("🔄 ContentView: onChange - isAuthenticated changé de \(oldValue) à \(newValue)")
+            Task { @MainActor in
+                if newValue {
+                    showDashboard = true
+                    forceRefresh = UUID()
+                    print("🔄 ContentView: onChange - showDashboard = true, navigation devrait se déclencher")
+                } else {
+                    showDashboard = false
+                }
+            }
+        }
+        .onAppear {
+            // Vérifier l'état d'authentification au démarrage
+            print("🔄 ContentView: onAppear - isAuthenticated = \(authService.isAuthenticated)")
+            if authService.isAuthenticated {
+                showDashboard = true
+                forceRefresh = UUID()
+                print("✅ Session restaurée - showDashboard = true")
             }
         }
     }
@@ -104,10 +146,10 @@ struct ContentView: View {
                             Image("Logo")
                                 .resizable()
                                 .scaledToFit()
-                                .frame(width: 120, height: 120)
+                                .frame(width: 150, height: 150)
                                 .shadow(color: theme.shadowColor, radius: 15, x: 0, y: 8)
                             
-                            Text("MecaLens")
+                            Text("MECAVISION")
                                 .font(.largeTitle)
                                 .fontWeight(.bold)
                                 .foregroundColor(theme.textPrimary)
@@ -119,7 +161,7 @@ struct ContentView: View {
                         VStack(spacing: 20) {
                             // Email Field
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("Email")
+                                Text(languageManager.localized("email_label"))
                                     .foregroundColor(theme.textPrimary)
                                     .fontWeight(.semibold)
                                 
@@ -128,7 +170,7 @@ struct ContentView: View {
                                         .foregroundColor(theme.textSecondary)
                                         .frame(width: 20)
                                     
-                                    TextField("Entrez votre email", text: $email)
+                                    TextField(languageManager.localized("enter_email"), text: $email)
                                         .focused($focusedField, equals: .email)
                                         .keyboardType(.emailAddress)
                                         .textInputAutocapitalization(.never)
@@ -151,7 +193,7 @@ struct ContentView: View {
                             
                             // Password Field
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("Mot de passe")
+                                Text(languageManager.localized("password_label"))
                                     .foregroundColor(theme.textPrimary)
                                     .fontWeight(.semibold)
                                 
@@ -161,7 +203,7 @@ struct ContentView: View {
                                         .frame(width: 20)
                                     
                                     if showPassword {
-                                        TextField("Entrez votre mot de passe", text: $password)
+                                        TextField(languageManager.localized("enter_password"), text: $password)
                                             .focused($focusedField, equals: .password)
                                             .autocorrectionDisabled(true)
                                             .textInputAutocapitalization(.never)
@@ -173,7 +215,7 @@ struct ContentView: View {
                                                 }
                                             }
                                     } else {
-                                        SecureField("Entrez votre mot de passe", text: $password)
+                                        SecureField(languageManager.localized("enter_password"), text: $password)
                                             .focused($focusedField, equals: .password)
                                             .foregroundColor(theme.textPrimary)
                                             .submitLabel(.done)
@@ -207,7 +249,7 @@ struct ContentView: View {
                                 Button {
                                     showForgotPassword = true
                                 } label: {
-                                    Text("Mot de passe oublié?")
+                                    Text(languageManager.localized("forgot_password"))
                                         .font(.subheadline)
                                         .foregroundColor(theme.primaryColor)
                                         .underline()
@@ -227,7 +269,7 @@ struct ContentView: View {
                                         ProgressView()
                                             .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                     }
-                                    Text(userManager.isLoading ? "Connexion..." : "Se connecter")
+                                    Text(userManager.isLoading ? languageManager.localized("logging_in") : languageManager.localized("login"))
                                         .fontWeight(.bold)
                                         .foregroundColor(.white)
                                 }
@@ -243,13 +285,13 @@ struct ContentView: View {
                             
                             // Sign Up Section
                             HStack {
-                                Text("Pas de compte?")
+                                Text(languageManager.localized("no_account"))
                                     .foregroundColor(theme.textPrimary)
                                 
                                 Button {
                                     showSignUp = true
                                 } label: {
-                                    Text("S'inscrire")
+                                    Text(languageManager.localized("sign_up"))
                                         .fontWeight(.bold)
                                         .foregroundColor(theme.primaryColor)
                                         .underline()
@@ -274,9 +316,9 @@ struct ContentView: View {
                 SignUpView()
                     .environmentObject(theme)
             }
-            .alert("Connexion", isPresented: $showAlert) {
+            .alert(languageManager.localized("login"), isPresented: $showAlert) {
                 Button("OK", role: .cancel) {
-                    // Si connexion réussie, la navigation se fera automatiquement via isLoggedIn
+                    // Ne rien faire - l'alerte n'est affichée que pour les erreurs
                 }
             } message: {
                 Text(alertMessage)
@@ -287,7 +329,7 @@ struct ContentView: View {
     private func loginAction() async {
         guard !email.isEmpty else {
             await MainActor.run {
-                alertMessage = "Veuillez entrer votre email"
+                alertMessage = languageManager.localized("enter_email_error")
                 showAlert = true
             }
             return
@@ -295,34 +337,44 @@ struct ContentView: View {
         
         guard !password.isEmpty else {
             await MainActor.run {
-                alertMessage = "Veuillez entrer votre mot de passe"
+                alertMessage = languageManager.localized("enter_password_error")
                 showAlert = true
             }
             return
         }
         
-        // Validation avec le backend
-        do {
-            let success = await userManager.authenticate(email: email, password: password)
-            
-            await MainActor.run {
-                if success {
-                    isLoggedIn = true
-                    if let userName = userManager.userFullName ?? userManager.currentUser?.email {
-                        alertMessage = "✅ Connexion réussie! Bienvenue \(userName)"
-                    } else {
-                        alertMessage = "✅ Connexion réussie! Bienvenue \(email)"
-                    }
+        // Validate with backend - this will set authService.isAuthenticated = true on success
+        let success = await userManager.authenticate(email: email, password: password)
+        
+        // Ensure UI updates happen on main thread
+        await MainActor.run {
+            if success {
+                // Verify state is correctly set
+                guard authService.isAuthenticated else {
+                    print("⚠️ WARNING: Login reported success but isAuthenticated is false")
+                    alertMessage = "Erreur: État d'authentification incohérent"
                     showAlert = true
-                } else {
-                    alertMessage = userManager.errorMessage ?? "❌ Email ou mot de passe incorrect"
-                    showAlert = true
+                    return
                 }
-            }
-        } catch {
-            await MainActor.run {
-                alertMessage = "❌ Erreur: \(error.localizedDescription)"
+                
+                print("✅ Login successful - isAuthenticated = \(authService.isAuthenticated)")
+                
+                // CRITICAL: Set showDashboard to trigger navigation
+                showDashboard = true
+                
+                // Clear any error alerts
+                showAlert = false
+                
+                // Force view refresh to trigger navigation
+                forceRefresh = UUID()
+                
+                print("✅ Login action complete - showDashboard = \(showDashboard), should navigate to Dashboard NOW")
+            } else {
+                // ERROR: Show error alert, stay on login screen
+                showDashboard = false
+                alertMessage = userManager.errorMessage ?? "❌ \(languageManager.localized("login_error"))"
                 showAlert = true
+                print("❌ Login failed: \(alertMessage)")
             }
         }
     }

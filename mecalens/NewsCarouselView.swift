@@ -57,29 +57,42 @@ struct NewsCarouselView: View {
                                 openURLAndAddNotif(art)
                             } label: {
                                 VStack(alignment: .leading, spacing: 8) {
-                                    if let img = art.urlToImage, let url = URL(string: img) {
-                                        AsyncImage(url: url) { phase in
-                                            switch phase {
-                                            case .success(let image):
-                                                image.resizable().scaledToFill()
-                                            case .failure:
-                                                placeholderImage
-                                            case .empty:
-                                                ZStack {
+                                    // Image de l'article
+                                    Group {
+                                        if let img = art.urlToImage, !img.isEmpty, let url = URL(string: img) {
+                                            AsyncImage(url: url) { phase in
+                                                switch phase {
+                                                case .success(let image):
+                                                    image
+                                                        .resizable()
+                                                        .scaledToFill()
+                                                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                                                case .failure(_):
                                                     placeholderImage
-                                                    ProgressView()
+                                                case .empty:
+                                                    ZStack {
+                                                        placeholderImage
+                                                        ProgressView()
+                                                            .tint(.gray)
+                                                    }
+                                                @unknown default:
+                                                    placeholderImage
                                                 }
-                                            @unknown default:
-                                                placeholderImage
                                             }
-                                        }
-                                        .frame(width: 260, height: 140)
-                                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                                    } else {
-                                        placeholderImage
                                             .frame(width: 260, height: 140)
-                                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                                            .clipped()
+                                            .animation(.easeInOut(duration: 0.3), value: art.urlToImage)
+                                        } else {
+                                            placeholderImage
+                                        }
                                     }
+                                    .frame(width: 260, height: 140)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(Color.gray.opacity(0.2), lineWidth: 1)
+                                    )
+                                    .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: 2)
                                     
                                     Text(art.title)
                                         .font(.subheadline.weight(.semibold))
@@ -117,8 +130,25 @@ struct NewsCarouselView: View {
     }
     
     private var placeholderImage: some View {
-        RoundedRectangle(cornerRadius: 12)
-            .fill(Color.gray.opacity(0.15))
+        ZStack {
+            RoundedRectangle(cornerRadius: 12)
+                .fill(
+                    LinearGradient(
+                        colors: [Color.gray.opacity(0.2), Color.gray.opacity(0.1)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            
+            VStack(spacing: 8) {
+                Image(systemName: "photo")
+                    .font(.system(size: 30))
+                    .foregroundColor(.gray.opacity(0.5))
+                Text("Image")
+                    .font(.caption2)
+                    .foregroundColor(.gray.opacity(0.5))
+            }
+        }
     }
     
     private func openURLAndAddNotif(_ art: NewsArticle) {
